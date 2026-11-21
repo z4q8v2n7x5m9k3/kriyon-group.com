@@ -97,7 +97,7 @@ export default function WhatWeDo() {
   return (
     <section
       id="what-we-do"
-      className="relative w-full max-w-full overflow-hidden bg-[#EBEBED] text-[#0A0A0A] py-14 sm:py-18 lg:py-22 px-4 sm:px-8 lg:px-12 border-b border-black/[0.04]"
+      className="relative w-full max-w-full overflow-hidden bg-[linear-gradient(180deg,#EBEBED_0%,#F4F6F8_48%,#EBEBED_100%)] text-[#0A0A0A] py-14 sm:py-18 lg:py-22 px-4 sm:px-8 lg:px-12 border-b border-black/[0.04]"
     >
       <div className="relative w-full max-w-[1460px] mx-auto min-w-0">
         

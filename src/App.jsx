@@ -11,6 +11,7 @@ import FounderVision from './components/FounderVision';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ContactPage from './pages/ContactPage';
+import ClientsPage from './pages/ClientsPage';
 import StartProjectModal from './components/StartProjectModal';
 import LegalCentreModal from './components/LegalCentreModal';
 
@@ -24,6 +25,11 @@ const PAGE_META = {
     title: 'Contact Kriyon Group | Start a Project',
     description: 'Start a project with Kriyon Group. Discuss branding, websites, apps, campaigns, creative production or digital presence with the right specialist team.',
     url: 'https://www.kriyongroup.com/contact',
+  },
+  clients: {
+    title: 'Selected Clients | Kriyon Group',
+    description: 'Explore selected brands and businesses Kriyon Group and its specialist ventures have helped bring to life.',
+    url: 'https://www.kriyongroup.com/client26045',
   },
   legal: {
     title: 'Legal Centre | Kriyon Group Private Limited',
@@ -42,6 +48,9 @@ export default function App() {
     if (typeof window !== 'undefined') {
       if (window.location.pathname === '/contact' || window.location.hash === '#contact-page') {
         return '/contact';
+      }
+      if (window.location.pathname === '/client26045') {
+        return '/client26045';
       }
     }
     return '/';
@@ -65,12 +74,22 @@ export default function App() {
   }));
 
   useEffect(() => {
+    if (window.location.pathname === '/clients') {
+      window.history.replaceState({}, '', '/');
+      setCurrentRoute('/');
+    }
+  }, []);
+
+  useEffect(() => {
     const handlePopState = () => {
       if (window.location.pathname === '/legal') {
         setCurrentRoute('/');
         setLegalModalState({ isOpen: true, tab: 'terms' });
       } else if (window.location.pathname === '/contact' || window.location.hash === '#contact-page') {
         setCurrentRoute('/contact');
+        setLegalModalState({ isOpen: false, tab: 'terms' });
+      } else if (window.location.pathname === '/client26045') {
+        setCurrentRoute('/client26045');
         setLegalModalState({ isOpen: false, tab: 'terms' });
       } else {
         setCurrentRoute('/');
@@ -87,7 +106,9 @@ export default function App() {
       ? PAGE_META.legal
       : currentRoute === '/contact'
         ? PAGE_META.contact
-        : PAGE_META.home;
+        : currentRoute === '/client26045'
+          ? PAGE_META.clients
+          : PAGE_META.home;
 
     document.title = meta.title;
     setMetaContent('meta[name="description"]', meta.description);
@@ -96,6 +117,9 @@ export default function App() {
     setMetaContent('meta[property="og:url"]', meta.url);
     setMetaContent('meta[name="twitter:title"]', meta.title);
     setMetaContent('meta[name="twitter:description"]', meta.description);
+    setMetaContent('meta[name="robots"]', currentRoute === '/client26045'
+      ? 'noindex, nofollow, noarchive'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', meta.url);
@@ -106,15 +130,6 @@ export default function App() {
       if (window.location.search.includes('view=expertise') || window.location.hash === '#expertise') {
         setTimeout(() => {
           const el = document.getElementById('expertise');
-          if (el) {
-            el.scrollIntoView({ behavior: 'instant', block: 'start' });
-          }
-        }, 50);
-      }
-
-      if (window.location.search.includes('view=clients') || window.location.hash === '#clients') {
-        setTimeout(() => {
-          const el = document.getElementById('clients');
           if (el) {
             el.scrollIntoView({ behavior: 'instant', block: 'start' });
           }
@@ -184,7 +199,6 @@ export default function App() {
   };
 
   const isExpertiseOnly = typeof window !== 'undefined' && window.location.search.includes('view=expertise');
-  const isClientsOnly = typeof window !== 'undefined' && window.location.search.includes('view=clients');
 
   return (
     <SmoothScroll isLocked={isProjectModalOpen || legalModalState.isOpen}>
@@ -218,14 +232,12 @@ export default function App() {
               onOpenLegal={handleOpenLegal}
             />
           </main>
+        ) : currentRoute === '/client26045' ? (
+          <ClientsPage />
         ) : (
           /* Homepage: Hero, Section 02 (Ventures), Section 03 (Why Kriyon) & Section 04 (Contact) */
           <main>
-            {isClientsOnly ? (
-              <div className="pt-24 sm:pt-28">
-                <ClientShowcase />
-              </div>
-            ) : isExpertiseOnly ? (
+            {isExpertiseOnly ? (
               <>
                 <ExpertiseVentures onContact={handleScrollToContact} />
                 <WhatWeDo onContact={handleScrollToContact} />

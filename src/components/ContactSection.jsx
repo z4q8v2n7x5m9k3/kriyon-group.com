@@ -55,7 +55,7 @@ export default function ContactSection({ onNavigateToFullContact }) {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-white px-4 py-14 text-[#0A0A0A] sm:px-8 sm:py-18 lg:px-12 lg:py-20">
+    <section id="contact" className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F7FA_100%)] px-4 py-14 text-[#0A0A0A] sm:px-8 sm:py-18 lg:px-12 lg:py-20">
       <div id="start-a-project" className="pointer-events-none absolute -top-12 left-0" />
       <div className="relative z-10 mx-auto w-full max-w-[1460px]">
         <motion.div {...headerReveal} className="mb-8 sm:mb-9">

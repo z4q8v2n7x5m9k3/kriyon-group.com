@@ -16,11 +16,13 @@ export default function ExpertiseVentures({ onContact }) {
       accentGlow: 'rgba(136, 234, 21, 0.18)',
       accentBorder: 'rgba(136, 234, 21, 0.35)',
       accentBg: 'rgba(136, 234, 21, 0.08)',
-      title: 'RepixelX AI Studio',
-      titleRender: 'RepixelX AI Studio',
-      image: '/assets/venture-repixelx.png',
-      imageAlt: 'RepixelX AI Studio Brand & Technology',
+      title: 'RepixelX Studio',
+      titleRender: 'RepixelX Studio',
+      image: '/assets/venture-repixelx-studio-red.webp',
+      imageAlt: 'RepixelX Studio Brand & Technology',
       imageBg: 'bg-black',
+      cleanImage: true,
+      cardTone: 'red',
       body: 'Brand systems and digital products built to make businesses clearer, faster and ready to scale.',
       tags: [
         'Branding',
@@ -39,7 +41,7 @@ export default function ExpertiseVentures({ onContact }) {
       domain: 'repixelx.com',
     },
     {
-      id: 'kriyon-media',
+      id: 'repixelx-labs',
       ventureNum: '02',
       badge: 'CINEMATIC // 4K RAW',
       statusText: 'PRODUCTION // LIVE',
@@ -47,11 +49,13 @@ export default function ExpertiseVentures({ onContact }) {
       accentGlow: 'rgba(245, 158, 11, 0.18)',
       accentBorder: 'rgba(245, 158, 11, 0.35)',
       accentBg: 'rgba(245, 158, 11, 0.08)',
-      title: 'Kriyon Media',
-      titleRender: 'Kriyon Media',
-      image: '/assets/venture-media-new.jpg',
-      imageAlt: 'Kriyon Media Creative Production',
+      title: 'RepixelX Labs',
+      titleRender: 'RepixelX Labs',
+      image: '/assets/venture-repixelx-labs-blue.webp',
+      imageAlt: 'RepixelX Labs Creative Production',
       imageBg: 'bg-black',
+      cleanImage: true,
+      cardTone: 'blue',
       body: 'Campaigns, photography, film and CGI that give brands a distinctive, consistent visual voice.',
       tags: [
         'Campaigns',
@@ -64,9 +68,9 @@ export default function ExpertiseVentures({ onContact }) {
       actionWord: 'CREATE',
       category: 'Creative Production',
       supportLine: 'Concept through final production.',
-      ctaText: 'Visit Kriyon Media',
-      ctaLink: 'https://www.kriyonmedia.com',
-      domain: 'kriyonmedia.com',
+      ctaText: 'Visit RepixelX Labs',
+      ctaLink: 'https://repixelx.com',
+      domain: 'repixelx.com',
     },
     {
       id: 'onelink',
@@ -82,6 +86,7 @@ export default function ExpertiseVentures({ onContact }) {
       image: '/assets/onelink-mockup-new.jpg',
       imageAlt: 'OneLink Cards Smart Digital Presence',
       imageBg: 'bg-[#050B14]',
+      cardTone: 'navy',
       body: 'Smart digital cards that turn every customer touchpoint into a clear, useful next action.',
       tags: [
         'Smart Cards',
@@ -174,7 +179,7 @@ export default function ExpertiseVentures({ onContact }) {
           </div>
         </div>
 
-        {/* 3 Bespoke Premium Venture Cards: RepixelX × Kriyon Media × OneLink */}
+        {/* 3 Bespoke Premium Venture Cards: RepixelX Studio × RepixelX Labs × OneLink */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
           {cards.map((card, idx) => (
             <motion.article
@@ -187,13 +192,14 @@ export default function ExpertiseVentures({ onContact }) {
                 delay: idx * 0.12,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative isolate w-full rounded-[24px] sm:rounded-[26px] overflow-hidden flex flex-col p-4 sm:p-[18px] transition-all duration-500 ease-out hover:-translate-y-0.5
-                bg-gradient-to-b from-white/[0.52] via-white/[0.40] to-white/[0.34]
-                hover:from-white/[0.64] hover:via-white/[0.50] hover:to-white/[0.43]
-                backdrop-blur-2xl
-                border border-white/75 hover:border-white/95
-                shadow-[0_10px_30px_rgba(0,0,0,0.035),inset_0_1px_0_rgba(255,255,255,0.85)]
-                hover:shadow-[0_18px_42px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.98)]"
+              className={`group relative isolate w-full rounded-[24px] sm:rounded-[26px] overflow-hidden flex flex-col p-4 sm:p-[18px] transition-all duration-500 ease-out hover:-translate-y-0.5 backdrop-blur-2xl
+                ${card.cardTone === 'red'
+                  ? 'bg-gradient-to-b from-[#FFF4F5]/88 via-[#FFE9EB]/65 to-white/48 border border-[#F4C2C8]/80 hover:border-[#ECA8B1] shadow-[0_12px_34px_rgba(150,36,50,0.08),inset_0_1px_0_rgba(255,255,255,0.94)] hover:shadow-[0_20px_46px_rgba(150,36,50,0.13),inset_0_1px_0_rgba(255,255,255,0.98)]'
+                  : card.cardTone === 'blue'
+                    ? 'bg-gradient-to-b from-[#F3F9FF]/90 via-[#E6F3FF]/68 to-white/48 border border-[#BCDDF8]/85 hover:border-[#97C9F0] shadow-[0_12px_34px_rgba(34,103,171,0.08),inset_0_1px_0_rgba(255,255,255,0.94)] hover:shadow-[0_20px_46px_rgba(34,103,171,0.13),inset_0_1px_0_rgba(255,255,255,0.98)]'
+                    : card.cardTone === 'navy'
+                      ? 'bg-gradient-to-b from-[#F2F8FD]/90 via-[#E5F1FA]/68 to-white/48 border border-[#B8D8ED]/85 hover:border-[#8EC3E3] shadow-[0_12px_34px_rgba(7,61,103,0.09),inset_0_1px_0_rgba(255,255,255,0.94)] hover:shadow-[0_20px_46px_rgba(7,61,103,0.14),inset_0_1px_0_rgba(255,255,255,0.98)]'
+                      : 'bg-gradient-to-b from-white/[0.52] via-white/[0.40] to-white/[0.34] hover:from-white/[0.64] hover:via-white/[0.50] hover:to-white/[0.43] border border-white/75 hover:border-white/95 shadow-[0_10px_30px_rgba(0,0,0,0.035),inset_0_1px_0_rgba(255,255,255,0.85)] hover:shadow-[0_18px_42px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.98)]'}`}
             >
               {/* Apple 3D Glass Ambient Depth Spheres */}
               <div className="pointer-events-none absolute -right-12 -top-12 z-0 h-44 w-44 rounded-full bg-white/75 blur-3xl opacity-40 group-hover:opacity-75 transition-opacity duration-700" aria-hidden="true" />
@@ -218,7 +224,9 @@ export default function ExpertiseVentures({ onContact }) {
                   />
 
                   {/* Subtle Vignette for Depth */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                  {!card.cleanImage && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                  )}
                 </a>
               </div>
 
@@ -252,7 +260,7 @@ export default function ExpertiseVentures({ onContact }) {
                   {card.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1.5 rounded-[9px] bg-white/48 hover:bg-white/78 backdrop-blur-md text-[11.5px] sm:text-[12px] font-normal text-[#292929] border border-white/75 font-sans leading-none transition-all duration-300 whitespace-nowrap cursor-default"
+                      className={`px-3 py-1.5 rounded-[9px] backdrop-blur-md text-[11.5px] sm:text-[12px] font-normal text-[#292929] font-sans leading-none transition-all duration-300 whitespace-nowrap cursor-default ${card.cardTone === 'red' ? 'bg-white/62 hover:bg-white/90 border border-[#F3D3D7]' : card.cardTone === 'blue' ? 'bg-white/62 hover:bg-white/90 border border-[#D0E7FA]' : card.cardTone === 'navy' ? 'bg-white/62 hover:bg-white/90 border border-[#C9E0EF]' : 'bg-white/48 hover:bg-white/78 border border-white/75'}`}
                     >
                       {tag}
                     </span>
@@ -286,7 +294,7 @@ export default function ExpertiseVentures({ onContact }) {
                     rel="noopener noreferrer"
                     onMouseEnter={() => setHoveredBtn(card.id)}
                     onMouseLeave={() => setHoveredBtn(null)}
-                    className="h-[50px] sm:h-[52px] w-full inline-flex items-center justify-between p-1.5 rounded-[16px] sm:rounded-[18px] bg-[#111111] hover:bg-black text-white border border-black/10 shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-300 group/btn active:scale-[0.98] cursor-pointer focus:outline-none relative z-10"
+                    className={`h-[50px] sm:h-[52px] w-full inline-flex items-center justify-between p-1.5 rounded-[16px] sm:rounded-[18px] text-white border shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-300 group/btn active:scale-[0.98] cursor-pointer focus:outline-none relative z-10 ${card.cardTone === 'red' ? 'bg-gradient-to-r from-[#A91F43] to-[#EF4934] hover:from-[#941936] hover:to-[#D93B2A] border-[#C6313B]' : card.cardTone === 'blue' ? 'bg-gradient-to-r from-[#1C83EC] to-[#1654D7] hover:from-[#1673D3] hover:to-[#1048BD] border-[#176CD6]' : card.cardTone === 'navy' ? 'bg-gradient-to-r from-[#071B31] to-[#0876B9] hover:from-[#041424] hover:to-[#05659F] border-[#0A5486]' : 'bg-[#111111] hover:bg-black border-black/10'}`}
                   >
                     {/* Left Squircle Badge with Animated Pixel Chevron */}
                     <div

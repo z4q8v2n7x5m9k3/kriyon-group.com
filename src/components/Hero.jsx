@@ -21,24 +21,17 @@ export default function Hero({ onContact, isLoaded = true }) {
   const ventures = [
     {
       id: 'repixelx',
-      name: 'RepixelX AI Studio',
+      name: 'RepixelX Labs',
       descriptor: '// Brand × Technology',
-      tag: 'VENTURE 01 / 03',
-      image: '/assets/venture-repixelx.png',
+      tag: 'VENTURE 01 / 02',
+      image: '/assets/venture-repixelx-labs-blue.webp',
     },
     {
-      id: 'kriyon-media',
-      name: 'Kriyon Media',
-      descriptor: '// Creative × Production',
-      tag: 'VENTURE 02 / 03',
-      image: '/assets/venture-media-new.jpg',
-    },
-    {
-      id: 'onelink',
-      name: 'OneLink Cards',
-      descriptor: '// Presence × Action',
-      tag: 'VENTURE 03 / 03',
-      image: '/assets/onelink-mockup-new.jpg',
+      id: 'repixelx-studio',
+      name: 'RepixelX Studio',
+      descriptor: '// Creative × Digital',
+      tag: 'VENTURE 02 / 02',
+      image: '/assets/venture-repixelx-studio-red.webp',
     },
   ];
 
@@ -57,65 +50,38 @@ export default function Hero({ onContact, isLoaded = true }) {
 
   const clientLogos = [
     {
-      src: '/assets/client-logos/02-nimbark-organic.png',
+      src: '/assets/client-showcase/prem-sweets.svg',
+      alt: 'Prem Sweets',
+      service: 'Brand',
+      className: 'h-[27px] sm:h-[30px] md:h-[33px]',
+    },
+    {
+      src: '/assets/client-showcase/nimbark-organic-hero-dark.png',
       alt: 'Nimbark Organic',
       service: 'Branding',
       className: 'h-[26px] sm:h-[30px] md:h-[32px]',
     },
-    {
-      src: '/assets/client-logos/01-mera-halwai.png',
-      alt: 'Mera Halwai',
-      service: 'Packaging',
-      className: 'h-[24px] sm:h-[28px] md:h-[30px]',
-    },
-    {
-      src: '/assets/client-logos/18-burger-bazaar.png',
-      alt: 'Burger Bazaar',
-      service: 'Digital',
-      className: 'h-[28px] sm:h-[32px] md:h-[35px]',
-    },
-    { src: '/assets/client-logos/11-house-of-nirva.png', alt: 'House of Nirva', service: 'Brand' },
-    { src: '/assets/client-logos/12-imeanddesign.png', alt: 'IME & Design', service: 'Creative', className: 'h-[30px] sm:h-[35px] md:h-[39px]' },
-    { src: '/assets/client-logos/14-swizzle.png', alt: 'Swizzle', service: 'Web' },
-    {
-      src: '/assets/client-logos/05-nd-chair-parts.png',
-      alt: 'ND Chair Parts',
-      service: 'Digital',
-      className: 'h-[34px] sm:h-[40px] md:h-[44px]',
-    },
-    { src: '/assets/client-logos/07-doua.png', alt: 'Doua', service: 'Branding' },
+    { src: '/assets/client-logos/03-hdfc-bank.png', alt: 'HDFC Bank', service: 'Digital', className: 'h-[24px] sm:h-[27px] md:h-[30px]' },
+    { src: '/assets/client-logos/04-novelle.png', alt: 'Novelle', service: 'Packaging', className: 'h-[24px] sm:h-[28px] md:h-[30px]' },
+    { src: '/assets/client-logos/05-nd-chair-parts.png', alt: 'ND Chair Parts', service: 'Digital', className: 'h-[34px] sm:h-[40px] md:h-[44px]' },
+    { src: '/assets/client-logos/18-burger-bazaar.png', alt: 'Burger Bazaar', service: 'Digital', className: 'h-[28px] sm:h-[32px] md:h-[35px]' },
+    { src: '/assets/client-showcase/shaheen-express.png', alt: 'Shaheen Express', service: 'Campaign', className: 'h-[24px] sm:h-[28px] md:h-[30px]' },
+    { src: '/assets/client-logos/club72-gym.png', alt: 'Club72 Gym', service: 'Brand', className: 'h-[20px] sm:h-[23px] md:h-[26px]' },
+    { src: '/assets/client-logos/01-mera-halwai.png', alt: 'Mera Halwai', service: 'Packaging', className: 'h-[24px] sm:h-[28px] md:h-[30px]' },
     {
       src: '/assets/client-logos/the-seafu.png',
       alt: 'THE SEAFU',
       service: 'Brand',
       className: 'h-[17px] sm:h-[19px] md:h-[21px]',
     },
-    {
-      src: '/assets/client-logos/04-novelle.png',
-      alt: 'Novelle',
-      service: 'Packaging',
-      className: 'h-[24px] sm:h-[28px] md:h-[30px]',
-    },
     { src: '/assets/client-logos/17-harvest-table-co.png', alt: 'Harvest Table Co.', service: 'Brand' },
-    {
-      src: '/assets/client-logos/06-ara-the-beauty-club.png',
-      alt: 'Ara The Beauty Club',
-      service: 'Digital',
-      className: 'h-[28px] sm:h-[32px] md:h-[35px]',
-    },
-    { src: '/assets/client-logos/10-mango.png', alt: 'Mango', service: 'Growth' },
-    {
-      src: '/assets/client-logos/13-shaheen-express.png',
-      alt: 'Shaheen Express',
-      service: 'Campaign',
-      className: 'h-[24px] sm:h-[28px] md:h-[30px]',
-    },
-    {
-      src: '/assets/client-logos/onelink-primary.png',
-      alt: 'OneLink',
-      service: 'Digital',
-      className: 'h-[24px] sm:h-[28px] md:h-[30px]',
-    },
+    { src: '/assets/client-logos/06-ara-the-beauty-club.png', alt: 'Aura The Beauty Club', service: 'Digital', className: 'h-[27px] sm:h-[31px] md:h-[34px]' },
+    { src: '/assets/client-logos/14-swizzle.png', alt: 'Swizzle', service: 'Web' },
+    { src: '/assets/client-logos/12-imeanddesign.png', alt: 'IMD Design', service: 'Creative', className: 'h-[30px] sm:h-[35px] md:h-[39px]' },
+    { src: '/assets/client-logos/niara-fashion.png', alt: 'Niara Fashion', service: 'Brand', className: 'h-[23px] sm:h-[26px] md:h-[29px]' },
+    { src: '/assets/client-showcase/mango.png', alt: 'Mango', service: 'Growth' },
+    { src: '/assets/client-logos/hanji-bhanji.png', alt: 'Hanji Bhanji', service: 'Brand', className: 'h-[32px] sm:h-[36px] md:h-[40px]' },
+    { src: '/assets/client-logos/15-the-bark-yard.png', alt: 'The Bark Yard', service: 'Brand', className: 'h-[25px] sm:h-[28px] md:h-[31px]' },
   ];
 
   const currentVenture = ventures[activeSlide];
@@ -273,11 +239,15 @@ export default function Hero({ onContact, isLoaded = true }) {
                 y: { duration: 6.5, delay: 1, repeat: Infinity, ease: 'easeInOut' },
               }}
               onClick={nextSlide}
-              className="relative bg-white/[0.86] backdrop-blur-2xl rounded-[18px] sm:rounded-[20px] p-1.5 shadow-[0_12px_34px_rgba(0,0,0,0.07),inset_0_1px_0_rgba(255,255,255,0.95)] border border-white w-full max-w-[350px] mx-auto lg:mx-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(0,0,0,0.1)] group cursor-pointer overflow-hidden"
+              className={`relative backdrop-blur-2xl rounded-[18px] sm:rounded-[20px] p-1.5 w-full max-w-[350px] mx-auto lg:mx-0 transition-all duration-500 hover:-translate-y-1 group cursor-pointer overflow-hidden border ${
+                currentVenture.id === 'repixelx-studio'
+                  ? 'bg-gradient-to-b from-white/[0.96] to-[#FFF0F1]/[0.91] border-[#FFC8CD]/85 shadow-[0_14px_38px_rgba(156,33,48,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] hover:border-[#F2A9B1] hover:shadow-[0_20px_50px_rgba(156,33,48,0.17)]'
+                  : 'bg-gradient-to-b from-white/[0.96] to-[#EDF6FF]/[0.92] border-[#C2DEFA]/90 shadow-[0_14px_38px_rgba(31,105,178,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] hover:border-[#9DC9F2] hover:shadow-[0_20px_50px_rgba(31,105,178,0.17)]'
+              }`}
             >
               <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-8 -z-10 rounded-[32px] bg-white/25 blur-2xl"
+                className={`pointer-events-none absolute -inset-8 -z-10 rounded-[32px] blur-2xl ${currentVenture.id === 'repixelx-studio' ? 'bg-[#F36A78]/20' : 'bg-[#64B8FF]/20'}`}
                 animate={isLoaded ? { opacity: [0.2, 0.42, 0.2], scale: [0.98, 1.025, 0.98] } : { opacity: 0 }}
                 transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
               />
@@ -318,8 +288,11 @@ export default function Hero({ onContact, isLoaded = true }) {
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="w-7 h-7 flex items-center justify-center text-[#888888] group-hover:text-[#111111] group-hover:translate-x-0.5 transition-all duration-200">
+                <div className="flex items-center gap-2">
+                  <span className={`h-1.5 w-1.5 rounded-full ${currentVenture.id === 'repixelx-studio' ? 'bg-[#D94D5D] shadow-[0_0_0_4px_rgba(217,77,93,0.12)]' : 'bg-[#3D91DD] shadow-[0_0_0_4px_rgba(61,145,221,0.12)]'}`} aria-hidden="true" />
+                  <div className={`w-7 h-7 flex items-center justify-center group-hover:translate-x-0.5 transition-all duration-200 ${currentVenture.id === 'repixelx-studio' ? 'text-[#8B5360] group-hover:text-[#761A27]' : 'text-[#54738F] group-hover:text-[#124F84]'}`}>
                   <ArrowRight className="w-4 h-4 stroke-[1.75]" />
+                  </div>
                 </div>
               </div>
             </motion.div>

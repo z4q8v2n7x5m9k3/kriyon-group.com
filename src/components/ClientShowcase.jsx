@@ -2,7 +2,7 @@ import PixelatedIcon from './PixelatedIcon';
 import PixelText from './PixelText';
 
 export default function ClientShowcase() {
-  const clients = [
+  const featuredClients = [
     {
       id: 'prem-sweets',
       name: 'Prem Sweets',
@@ -112,7 +112,7 @@ export default function ClientShowcase() {
 
         <div className="relative w-full">
           <div className="grid auto-rows-fr grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
-            {clients.map((client) => (
+            {featuredClients.map((client) => (
               <div
                 key={client.id}
                 className="group relative isolate aspect-[1.4] sm:aspect-[1.5] lg:aspect-[1.55] overflow-hidden bg-white/[0.22] hover:bg-white/[0.34] transition-all duration-500 ease-out px-4 py-5 sm:px-6 sm:py-6 flex items-center justify-center rounded-[18px] sm:rounded-[20px] border border-white/75 hover:border-white shadow-[0_6px_20px_rgba(0,0,0,0.018)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.035)] hover:-translate-y-0.5"
@@ -134,6 +134,7 @@ export default function ClientShowcase() {
               </div>
             ))}
           </div>
+
         </div>
       </div>
     </section>

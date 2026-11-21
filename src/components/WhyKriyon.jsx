@@ -14,7 +14,7 @@ export default function WhyKriyon() {
   return (
     <section
       id="why-kriyon"
-      className="relative w-full max-w-full overflow-hidden bg-[#EBEBED] text-[#0A0A0A] py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12"
+      className="relative w-full max-w-full overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(190,220,245,0.36),transparent_34%),linear-gradient(180deg,#EBEBED_0%,#F3F5F5_52%,#EBEBED_100%)] text-[#0A0A0A] py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12"
     >
       <div className="relative w-full max-w-[1460px] mx-auto min-w-0">
 
