@@ -76,11 +76,11 @@ export default function Hero({ onContact, isLoaded = true }) {
             <p className="max-w-[440px] text-[16px] leading-[1.6] tracking-[-0.005em] text-black/60">
               Kriyon Group brings strategy, design, technology and production together under one roof, through three specialist practices and one accountable team.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <PixelButton tone="dark" onClick={() => scrollToId('ventures')}>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3 [&>*]:justify-start">
+              <PixelButton tone="dark" className="w-full sm:w-auto" onClick={() => scrollToId('ventures')}>
                 Explore our ventures
               </PixelButton>
-              <PixelButton tone="green" onClick={onContact}>
+              <PixelButton tone="green" className="w-full sm:w-auto" onClick={onContact}>
                 Start a project
               </PixelButton>
             </div>

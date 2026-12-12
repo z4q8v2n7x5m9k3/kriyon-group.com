@@ -7,8 +7,7 @@ const COLS = 110;
 
 const COUNT_MS = 2000; // hold time before the exit
 const POP_MS = 320; // each pixel's scale-in
-const EXIT_MS = 900;
-const GREEN = '#8CCB3B';
+const EXIT_MS = 900; // smooth fade into the site
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -75,7 +74,7 @@ export default function PageLoader({ onComplete }) {
     return () => cancelAnimationFrame(frame);
   }, [isMounted, reduceMotion]);
 
-  // Canvas: the wordmark builds pixel by pixel, then the screen opens in green blocks.
+  // Canvas: the wordmark builds pixel by pixel, then everything fades into the site.
   useEffect(() => {
     if (!isMounted) return undefined;
     const canvas = canvasRef.current;
@@ -85,7 +84,6 @@ export default function PageLoader({ onComplete }) {
     let h = 0;
     let raf = 0;
     let particles = [];
-    let blocks = [];
     let cell = 6;
     let grid = null;
     let left = 0;
@@ -102,16 +100,6 @@ export default function PageLoader({ onComplete }) {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const B = w < 640 ? 18 : 24;
-      blocks = [];
-      for (let y = 0; y < h; y += B) {
-        for (let x = 0; x < w; x += B) {
-          // Opens upward like a curtain with a soft pixel edge.
-          const d = 1 - (y + B) / h;
-          blocks.push({ x, y, s: B, at: d * EXIT_MS * 0.72 + Math.random() * EXIT_MS * 0.16 });
-        }
-      }
 
       if (!grid) return;
       span = Math.min(w * (w < 640 ? 0.84 : 0.66), 860);
@@ -130,29 +118,12 @@ export default function PageLoader({ onComplete }) {
       ctx.clearRect(0, 0, w, h);
       const exitT = exitAtRef.current ? now - exitAtRef.current : -1;
 
-      // Background: solid until exit, then blocks clear from the centre out.
+      // Background stays solid; the whole loader fades out on exit.
       ctx.fillStyle = '#0A0A0A';
-      if (exitT < 0) {
-        ctx.fillRect(0, 0, w, h);
-      } else {
-        for (const b of blocks) {
-          if (exitT < b.at) {
-            ctx.fillStyle = '#0A0A0A';
-            ctx.fillRect(b.x, b.y, b.s + 0.5, b.s + 0.5);
-          } else if (exitT < b.at + 110) {
-            // A brief green pixel edge as each block clears.
-            const k = (exitT - b.at) / 110;
-            const inset = (b.s / 2) * k;
-            ctx.fillStyle = GREEN;
-            ctx.globalAlpha = 0.85 * (1 - k);
-            ctx.fillRect(b.x + inset, b.y + inset, b.s - inset * 2, b.s - inset * 2);
-            ctx.globalAlpha = 1;
-          }
-        }
-      }
+      ctx.fillRect(0, 0, w, h);
 
       const size = cell * 0.8;
-      const fade = exitT < 0 ? 1 : Math.max(0, 1 - exitT / 220);
+      const fade = exitT < 0 ? 1 : Math.max(0, 1 - exitT / 450);
       ctx.fillStyle = '#FFFFFF';
       for (const p of particles) {
         const k = Math.max(0, Math.min(1, (t - p.delay) / POP_MS));
@@ -184,7 +155,11 @@ export default function PageLoader({ onComplete }) {
   if (!isMounted) return null;
 
   return (
-    <div className="fixed inset-0 z-[99999] select-none" aria-hidden="true">
+    <div
+      className="fixed inset-0 z-[99999] select-none transition-opacity ease-[cubic-bezier(0.4,0,0.2,1)]"
+      style={{ opacity: exiting ? 0 : 1, transitionDuration: `${EXIT_MS}ms` }}
+      aria-hidden="true"
+    >
       <canvas ref={canvasRef} className="absolute inset-0" />
       <motion.div
         className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-6 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/45 sm:px-10 sm:pb-9"

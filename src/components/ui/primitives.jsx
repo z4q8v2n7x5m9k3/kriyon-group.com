@@ -7,11 +7,13 @@ import PixelText from '../PixelText';
 export const KRIYON_GREEN = '#8CCB3B';
 export const EASE = [0.16, 1, 0.3, 1];
 
+const SMALL_SCREEN = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+
 export const reveal = (delay = 0, y = 26) => ({
-  initial: { opacity: 0, y },
+  initial: { opacity: 0, y: SMALL_SCREEN ? Math.min(y, 14) : y },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 1.25, delay, ease: EASE },
+  viewport: { once: true, margin: SMALL_SCREEN ? '-20px' : '-60px' },
+  transition: { duration: SMALL_SCREEN ? 0.8 : 1.25, delay: SMALL_SCREEN ? Math.min(delay, 0.12) : delay, ease: EASE },
 });
 
 export function scrollToId(id) {

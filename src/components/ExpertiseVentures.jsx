@@ -78,7 +78,7 @@ function VentureCard({ v, index }) {
         <h3 className="mt-2 font-display text-[26px] font-medium leading-[1.12] tracking-[-0.03em]">{v.name}</h3>
         <p className="mt-3 max-w-[420px] text-[15px] leading-[1.6] text-black/60">{v.body}</p>
         <p className="mb-7 mt-5 text-[13.5px] leading-[1.7] text-black/45">{v.tags.join('  ·  ')}</p>
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-black/[0.08] pt-4">
+        <div className="mt-auto flex flex-col gap-3 border-t border-black/[0.08] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 flex-col gap-0.5">
             {v.links.map((l) => (
               <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="font-mono text-[11px] tracking-[0.04em] text-black/55 underline-offset-4 transition-colors hover:text-black hover:underline">
@@ -90,7 +90,7 @@ function VentureCard({ v, index }) {
             href={primary}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[44px] shrink-0 items-center gap-2.5 rounded-[14px] bg-[#0A0A0A] p-1 pr-4 font-display text-[13.5px] font-medium text-white transition-transform active:scale-[0.97]"
+            className="inline-flex h-[46px] w-full shrink-0 items-center gap-2.5 rounded-[14px] bg-[#0A0A0A] p-1 pr-4 sm:h-[44px] sm:w-auto font-display text-[13.5px] font-medium text-white transition-transform active:scale-[0.97]"
           >
             <span className="flex h-[36px] w-[40px] items-center justify-center rounded-[11px] bg-white">
               <PixelatedIcon className="h-[10px] w-[20px]" color="#111111" isHovered={hover} />

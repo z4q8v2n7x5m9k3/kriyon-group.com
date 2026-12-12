@@ -245,7 +245,7 @@ export default function App() {
               </>
             ) : (
               <>
-                <Hero onContact={handleScrollToContact} isLoaded={isPageLoaded} />
+                <Hero onContact={() => navigateTo('/contact')} isLoaded={isPageLoaded} />
                 <ClientShowcase />
                 <ExpertiseVentures />
                 <WhyKriyon />
@@ -259,7 +259,7 @@ export default function App() {
 
         {/* Animated Editorial Footer */}
         <Footer
-          onStartConversation={handleScrollToContact}
+          onStartConversation={() => navigateTo('/contact')}
           onOpenLegal={handleOpenLegal}
         />
 

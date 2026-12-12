@@ -25,9 +25,8 @@ const TICKER = ['Brand strategy', 'Identity systems', 'Websites', 'Apps & platfo
 
 export default function Footer({ onStartConversation, onOpenLegal }) {
   const handleStartProject = () => {
-    const contact = document.getElementById('contact');
-    if (contact) contact.scrollIntoView({ behavior: 'smooth' });
-    else onStartConversation?.();
+    if (onStartConversation) onStartConversation();
+    else window.location.href = '/contact';
   };
 
   return (
