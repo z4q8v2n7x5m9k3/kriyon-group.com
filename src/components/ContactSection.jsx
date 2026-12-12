@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Mail, Phone } from 'lucide-react';
-import PixelatedIcon from './PixelatedIcon';
-import PixelText from './PixelText';
+import PixelDissolve from './ui/PixelDissolve';
+import { Check } from 'lucide-react';
+import { PixelButton, PixelEyebrow, reveal } from './ui/primitives';
 
 function WhatsAppIcon({ className = 'w-4 h-4' }) {
   return (
@@ -26,129 +26,122 @@ export default function ContactSection({ onNavigateToFullContact }) {
     window.open(`https://wa.me/919622121100?text=${encodeURIComponent(message())}`, '_blank', 'noopener,noreferrer');
   };
 
-  const headerReveal = {
-    initial: { opacity: 0, y: 22 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-50px' },
-    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
-  };
-
-  const cardContainerReveal = {
-    initial: { opacity: 0, y: 28 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-50px' },
-    transition: { duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] },
-  };
-
-  const leftColReveal = {
-    initial: { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-40px' },
-    transition: { duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] },
-  };
-
-  const formCardReveal = {
-    initial: { opacity: 0, y: 24, scale: 0.99 },
-    whileInView: { opacity: 1, y: 0, scale: 1 },
-    viewport: { once: true, margin: '-40px' },
-    transition: { duration: 0.8, delay: 0.24, ease: [0.16, 1, 0.3, 1] },
-  };
+  const field =
+    'h-[54px] w-full border-0 border-b border-black/[0.14] bg-transparent px-0 font-display text-[18px] tracking-[-0.015em] outline-none transition-colors placeholder:text-black/25 focus:border-black';
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F7FA_100%)] px-4 py-14 text-[#0A0A0A] sm:px-8 sm:py-18 lg:px-12 lg:py-20">
+    <section id="contact" className="relative w-full text-[#0A0A0A]">
       <div id="start-a-project" className="pointer-events-none absolute -top-12 left-0" />
-      <div className="relative z-10 mx-auto w-full max-w-[1460px]">
-        <motion.div {...headerReveal} className="mb-8 sm:mb-9">
-          <div className="mb-4 inline-flex items-center gap-2.5">
-            <PixelatedIcon className="h-[10.5px] w-[20px]" color="#111111" />
-            <span className="text-[12px] font-medium uppercase tracking-[0.18em] sm:text-[13px]">
-              <PixelText text="06 // START A CONVERSATION" delay={0.06} />
-            </span>
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-20 sm:px-8 sm:py-28 lg:px-10">
+        <motion.div {...reveal(0)} className="flex flex-col gap-6 border-t border-black/[0.12] pt-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <PixelEyebrow>06 // Start a conversation</PixelEyebrow>
+            <PixelDissolve as="h2" className="mt-6 font-display text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[38px]">
+              Start a conversation. <span className="text-black/35">We’ll take it from there.</span>
+            </PixelDissolve>
           </div>
-          <div className="flex flex-col mb-2">
-            <h2 className="text-[28px] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[36px] lg:text-[42px]">
-              <PixelText text="Start a conversation." delay={0.1} /><br />
-              <span className="text-black/30">
-                <PixelText text="We’ll take it from there." delay={0.24} />
-              </span>
-            </h2>
-            <p className="text-[14px] sm:text-[15px] lg:text-[15.5px] xl:text-[16px] leading-[1.55] text-black/50 mt-3 font-sans w-full max-w-none whitespace-normal lg:whitespace-nowrap">
-              <PixelText
-                text="Share your details. A Kriyon lead will connect within one working day and guide you to the right team."
-                delay={0.3}
-                stagger={0.02}
-              />
-            </p>
-          </div>
+          <p className="max-w-[360px] text-[15px] leading-[1.6] text-black/55 sm:text-right">
+            Share your details. A Kriyon lead will connect within one working day and guide you to the right team.
+          </p>
         </motion.div>
 
-        <motion.div {...cardContainerReveal} className="relative isolate overflow-hidden rounded-[26px] border border-black/[0.06] bg-[#111111] p-3 shadow-[0_16px_46px_rgba(0,0,0,0.11)] sm:p-4 lg:min-h-[500px]">
-          <img src="/assets/kriyon-og.png" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-          <div className="absolute inset-0 -z-10 bg-black/[0.56]" aria-hidden="true" />
-
-          <div className="grid h-full gap-3 lg:grid-cols-12 lg:gap-4">
-            <motion.div {...leftColReveal} className="flex min-h-[330px] flex-col justify-between p-5 text-white lg:col-span-5 lg:min-h-full lg:p-7">
-              <div>
-                <div className="mb-8 flex items-center justify-between gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-[14px] border border-white/15 bg-black/35 backdrop-blur-xl"><PixelatedIcon className="h-[10px] w-[20px]" color="#FFFFFF" /></span>
-                  <span className="rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] text-white/65 backdrop-blur-lg">Replies within 24h</span>
-                </div>
-                <h3 className="max-w-[430px] text-[29px] font-medium leading-[1.07] tracking-[-0.04em] sm:text-[37px]">Start with the outcome, not the specification.</h3>
-                <p className="mt-4 max-w-[390px] text-[13.5px] leading-[1.7] text-white/65">Tell us what needs to change. We’ll define the right path, team and next step.</p>
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 lg:grid-cols-12">
+          {/* Left: direct lines */}
+          <motion.div {...reveal(0.08)} className="relative isolate flex flex-col justify-between overflow-hidden rounded-[18px] bg-[#0B0B0C] p-7 text-white sm:p-9 lg:col-span-5">
+            <img src="/assets/kriyon-hill-render.png" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom" loading="lazy" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0A0A0B]/95 via-[#0A0A0B]/85 to-[#0A0A0B]/60" />
+            <div>
+              <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/50">
+                <span className="flex items-center gap-2"><span className="h-[5px] w-[5px] animate-pulse bg-white" />Open for new work</span>
+                <span>Replies within 24h</span>
               </div>
-
-              <div className="mt-8 space-y-2.5">
-                {[
-                  { icon: Mail, label: 'hello@kriyongroup.com', href: 'mailto:hello@kriyongroup.com' },
-                  { icon: Phone, label: '+91 96221 21100', href: 'tel:+919622121100' },
-                ].map(({ icon: Icon, label, href }) => (
-                  <a key={label} href={href} className="group flex items-center gap-3 rounded-[15px] border border-white/[0.12] bg-black/25 p-3 backdrop-blur-lg transition-colors hover:bg-black/40">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-white text-black"><Icon className="h-4 w-4" /></span>
-                    <span className="text-[13px] font-medium text-white/85">{label}</span>
-                    <ArrowUpRight className="ml-auto h-4 w-4 text-white/[0.35] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-                  </a>
-                ))}
-                <button type="button" onClick={onNavigateToFullContact} className="group flex h-[50px] w-full items-center justify-between rounded-[16px] border border-white/20 bg-white p-1.5 text-black transition-transform active:scale-[0.99]">
-                  <span className="flex h-[38px] w-[42px] items-center justify-center overflow-hidden rounded-[12px] bg-[#111111]"><PixelatedIcon className="h-[10px] w-[20px]" color="#FFFFFF" /></span>
-                  <span className="text-[13px] font-semibold">View contact page</span>
-                  <span className="w-8" />
-                </button>
+              <h3 className="mt-10 max-w-[420px] font-display text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[36px]">
+                Start with the outcome, <span className="text-white/40">not the specification.</span>
+              </h3>
+              <p className="mt-4 max-w-[380px] text-[15px] leading-[1.6] text-white/60">
+                Tell us what needs to change. We’ll define the right path, team and next step.
+              </p>
+            </div>
+            <div className="mt-12">
+              {[
+                ['Email', 'hello@kriyongroup.com', 'mailto:hello@kriyongroup.com'],
+                ['Phone', '+91 96221 21100', 'tel:+919622121100'],
+                ['Studio', 'Jammu, India · IST', null],
+              ].map(([k, v, href]) => {
+                const Row = href ? 'a' : 'div';
+                return (
+                  <Row key={k} {...(href ? { href } : {})} className="group grid grid-cols-[88px_1fr_auto] items-center border-t border-white/10 py-4 font-mono text-[11px] uppercase tracking-[0.1em]">
+                    <span className="text-white/40">{k}</span>
+                    <span className="font-display text-[16px] normal-case tracking-[-0.01em] text-white">{v}</span>
+                    {href && <span className="text-white/40 transition-colors group-hover:text-white">↗</span>}
+                  </Row>
+                );
+              })}
+              <div className="mt-6 flex flex-wrap gap-3">
+                <PixelButton tone="light" onClick={onNavigateToFullContact}>View contact page</PixelButton>
+                <a
+                  href="https://wa.me/919622121100"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[52px] items-center gap-2.5 rounded-[18px] border border-white/20 px-5 font-display text-[14.5px] font-medium text-white transition-colors hover:bg-white/10"
+                >
+                  <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
+                </a>
               </div>
-            </motion.div>
+            </div>
+          </motion.div>
 
-            <motion.div {...formCardReveal} className="rounded-[21px] border border-white bg-white/[0.96] p-5 lg:col-span-7 sm:p-7">
-              {submitted ? (
-                <div className="flex min-h-[440px] flex-col items-center justify-center text-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black text-white"><Check className="h-6 w-6" /></span>
-                  <h3 className="mt-5 text-[26px] font-medium tracking-[-0.03em]">Your brief is ready.</h3>
-                  <p className="mt-2 max-w-[330px] text-[13px] leading-relaxed text-black/45">WhatsApp should be opening with your project brief.</p>
-                  <button onClick={() => setSubmitted(false)} className="mt-5 text-[12px] font-medium underline underline-offset-4">Edit brief</button>
+          {/* Right: form */}
+          <motion.div {...reveal(0.16)} className="rounded-[18px] border border-black/[0.07] bg-white p-7 sm:p-9 lg:col-span-7">
+            {submitted ? (
+              <div className="flex h-full min-h-[380px] flex-col items-center justify-center text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#0A0A0A] text-white"><Check className="h-5 w-5" /></span>
+                <h3 className="mt-5 font-display text-[26px] font-medium tracking-[-0.03em]">Your brief is ready.</h3>
+                <p className="mt-2 max-w-[330px] text-[15px] leading-relaxed text-black/50">WhatsApp should be opening with your project brief.</p>
+                <button type="button" onClick={() => setSubmitted(false)} className="mt-5 text-[13px] font-medium underline underline-offset-4">Edit brief</button>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="flex h-full flex-col">
+                <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45">
+                  <span>A simple first step</span>
+                  <span>01 / 01</span>
                 </div>
-              ) : (
-                <form onSubmit={submit} className="flex h-full flex-col">
-                  <div className="mb-7">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.17em] text-black/35">A simple first step</span>
-                    <h3 className="mt-2 text-[27px] font-medium tracking-[-0.035em] sm:text-[34px]">Let’s start with the basics.</h3>
-                    <p className="mt-2 max-w-[500px] text-[12.5px] leading-relaxed text-black/50">No long form. Leave your details and we’ll continue the conversation personally.</p>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label><span className="mb-1.5 block text-[11px] text-black/40">Name *</span><input required value={formData.name} onChange={(event) => setFormData({ ...formData, name: event.target.value })} placeholder="Your name" className="h-12 w-full rounded-[13px] border border-black/[0.06] bg-white px-4 text-[13.5px] outline-none transition focus:border-black/25 focus:ring-4 focus:ring-black/[0.035]" /></label>
-                    <label><span className="mb-1.5 block text-[11px] text-black/40">Email *</span><input required type="email" value={formData.email} onChange={(event) => setFormData({ ...formData, email: event.target.value })} placeholder="you@company.com" className="h-12 w-full rounded-[13px] border border-black/[0.06] bg-white px-4 text-[13.5px] outline-none transition focus:border-black/25 focus:ring-4 focus:ring-black/[0.035]" /></label>
-                  </div>
-
-                  <label className="mt-4 block"><span className="mb-1.5 block text-[11px] text-black/40">Phone / WhatsApp *</span><input required type="tel" inputMode="tel" value={formData.phone} onChange={(event) => setFormData({ ...formData, phone: event.target.value })} placeholder="+91 00000 00000" className="h-12 w-full rounded-[13px] border border-black/[0.06] bg-white px-4 text-[13.5px] outline-none transition focus:border-black/25 focus:ring-4 focus:ring-black/[0.035]" /></label>
-
-                  <button type="submit" className="group mt-auto flex h-[52px] w-full items-center justify-between rounded-[17px] bg-black p-1.5 text-white shadow-[0_8px_22px_rgba(0,0,0,0.14)] transition-transform active:scale-[0.99]">
-                    <span className="flex h-10 w-11 items-center justify-center overflow-hidden rounded-[12px] bg-white text-black"><PixelatedIcon className="h-[10px] w-[20px]" color="#111111" /></span>
-                    <span className="inline-flex items-center gap-2 text-[13px] font-medium"><WhatsAppIcon className="h-4 w-4" /> Send on WhatsApp</span>
-                    <span className="w-8" />
+                <h3 className="mt-10 font-display text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[36px]">
+                  Let’s start with the basics.
+                </h3>
+                <p className="mt-3 max-w-[480px] text-[15px] leading-[1.6] text-black/55">
+                  No long form. Leave your details and we’ll continue the conversation personally.
+                </p>
+                <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+                  <label>
+                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45">Name *</span>
+                    <input required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Your name" className={field} />
+                  </label>
+                  <label>
+                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45">Email *</span>
+                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="you@company.com" className={field} />
+                  </label>
+                  <label className="sm:col-span-2">
+                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45">Phone / WhatsApp *</span>
+                    <input required type="tel" inputMode="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 00000 00000" className={field} />
+                  </label>
+                </div>
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-6 lg:mt-auto">
+                  <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-black/45">
+                    <WhatsAppIcon className="h-3.5 w-3.5" /> Opens WhatsApp with your brief
+                  </span>
+                  <button type="submit" className="group inline-flex h-[56px] items-center gap-3 rounded-[18px] bg-[#0A0A0A] p-1.5 pr-6 font-display text-[15px] font-medium tracking-[-0.015em] text-white shadow-[0_14px_30px_-16px_rgba(0,0,0,0.6)] transition-all duration-300 hover:bg-black hover:shadow-[0_18px_36px_-16px_rgba(0,0,0,0.7)] active:scale-[0.97]">
+                    <span className="flex h-[44px] w-[48px] items-center justify-center rounded-[13px] bg-white text-[#0A0A0A] transition-transform duration-300 group-hover:scale-105">
+                      <WhatsAppIcon className="h-[18px] w-[18px]" />
+                    </span>
+                    Send brief on WhatsApp
+                    <span className="ml-1 text-white/50 transition-transform duration-300 group-hover:translate-x-0.5">→</span>
                   </button>
-                </form>
-              )}
-            </motion.div>
-          </div>
-        </motion.div>
+                </div>
+              </form>
+            )}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

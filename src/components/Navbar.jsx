@@ -4,14 +4,16 @@ import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import PixelatedIcon from './PixelatedIcon';
 
 const navItems = [
-  { label: 'Ventures', href: '#ventures', number: '01' },
-  { label: 'What We Do', href: '#what-we-do', number: '02' },
+  { label: 'Clients', href: '#clients', number: '01' },
+  { label: 'Ventures', href: '#ventures', number: '02' },
   { label: 'Why Kriyon', href: '#why-kriyon', number: '03' },
-  { label: 'Vision', href: '#vision', number: '04' },
-  { label: 'Contact', href: '/contact', number: '05' },
+  { label: 'Services', href: '#what-we-do', number: '04' },
+  { label: 'Vision', href: '#vision', number: '05' },
+  { label: 'Contact', href: '/contact', number: '06' },
+  { label: 'Legal', href: 'legal', number: '07' },
 ];
 
-export default function Navbar({ onContact, onNavigateContact, onNavigateHome }) {
+export default function Navbar({ onContact, onNavigateContact, onNavigateHome, onOpenLegal }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,6 +40,10 @@ export default function Navbar({ onContact, onNavigateContact, onNavigateHome })
 
   const handleNavClick = (href) => {
     setMenuOpen(false);
+    if (href === 'legal') {
+      onOpenLegal?.();
+      return;
+    }
     if (href === '/contact') {
       if (onNavigateContact) onNavigateContact();
       else window.location.href = '/contact';

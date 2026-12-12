@@ -8,6 +8,8 @@ import {
   Phone,
 } from 'lucide-react';
 import PixelatedIcon from '../components/PixelatedIcon';
+import PixelWordmark from '../components/ui/PixelWordmark';
+import { PixelEyebrow } from '../components/ui/primitives';
 
 const PROCESS = [
   {
@@ -138,35 +140,66 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#EBEBED] text-[#0A0A0A] font-sans selection:bg-black selection:text-white">
-      <section className="relative px-4 pb-7 pt-28 sm:px-8 sm:pb-9 sm:pt-32 lg:px-12 lg:pt-36">
-        <div className="mx-auto max-w-[1460px]">
-          <motion.div {...reveal(0)} className="mb-5 inline-flex items-center gap-2.5">
-            <PixelatedIcon className="h-[10.5px] w-[20px]" color="#111111" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.2em] sm:text-[12px]">04 // START A CONVERSATION</span>
+    <div className="relative min-h-screen overflow-hidden bg-[#EDEDEB] text-[#0A0A0A] font-sans selection:bg-black selection:text-white">
+      <section className="relative px-4 pb-7 pt-28 sm:px-8 sm:pb-9 sm:pt-32 lg:px-10 lg:pt-36">
+        <div className="mx-auto max-w-[1600px]">
+          <h1 className="sr-only">Start with Kriyon</h1>
+          <PixelWordmark text="START WITH KRIYON" fontPx={20} cell={7} weight={700} />
+
+          <motion.div {...reveal(0.1)} className="mt-6 grid grid-cols-1 gap-4 border-t border-black/[0.12] pt-4 font-mono text-[10.5px] uppercase leading-[1.6] tracking-[0.12em] text-black/60 sm:grid-cols-4">
+            <PixelEyebrow>Contact // 2026</PixelEyebrow>
+            <span>Kriyon Group Pvt. Ltd.<br /><span className="text-black/40">Jammu, India · IST</span></span>
+            <span>Status<br /><span className="flex items-center gap-2 text-black"><span className="h-[5px] w-[5px] animate-pulse bg-black" />Accepting new projects</span></span>
+            <span className="sm:text-right">Response time<br /><span className="text-black">&lt; 1 working day</span></span>
           </motion.div>
 
-          <div className="grid items-end gap-6 lg:grid-cols-[1.35fr_0.75fr]">
-            <motion.h1 {...reveal(0.04)} className="max-w-[820px] text-[40px] font-medium leading-[1.04] tracking-[-0.045em] sm:text-[52px] md:text-[58px] lg:text-[64px]">
-              Start with <span className="text-black/30">Kriyon.</span>
-            </motion.h1>
+          <div className="mt-12 grid items-end gap-6 lg:grid-cols-[1.35fr_0.75fr]">
+            <motion.p {...reveal(0.04)} className="max-w-[820px] font-display text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[38px]">
+              One conversation. <span className="text-black/35">The right capability.</span>
+            </motion.p>
             <motion.div {...reveal(0.1)} className="max-w-[420px] pb-2 lg:justify-self-end">
               <p className="text-[14px] leading-[1.65] text-black/55 sm:text-[15.5px]">Share the ambition, challenge or opportunity. We’ll bring the right people, technology and creative capability together.</p>
               <div className="mt-4 flex items-center gap-2.5 text-[12px] font-medium text-black/55">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#88EA15] opacity-60" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#70D800]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0A0A0A] opacity-60" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0A0A0A]" />
                 </span>
                 Usually replies within one working day
               </div>
             </motion.div>
           </div>
+
+          {/* Direct lines first: WhatsApp, email, phone */}
+          <motion.div {...reveal(0.14)} className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              { k: 'WhatsApp', v: '+91 96221 21100', href: 'https://wa.me/919622121100', note: 'Fastest reply', dark: true },
+              { k: 'Email', v: 'hello@kriyongroup.com', href: 'mailto:hello@kriyongroup.com', note: 'Briefs & proposals' },
+              { k: 'Call', v: '+91 96221 21100', href: 'tel:+919622121100', note: 'Mon–Fri, 9am–6pm IST' },
+            ].map((c) => (
+              <a
+                key={c.k}
+                href={c.href}
+                target={c.href.startsWith('http') ? '_blank' : undefined}
+                rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className={`group flex flex-col justify-between rounded-[18px] border p-6 transition-colors duration-300 ${c.dark ? 'border-black bg-[#0A0A0A] text-white hover:bg-black' : 'border-black/[0.07] bg-white hover:border-black/20'}`}
+              >
+                <div className={`flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] ${c.dark ? 'text-white/55' : 'text-black/45'}`}>
+                  <span>{c.k}</span>
+                  <span>{c.note}</span>
+                </div>
+                <div className="mt-10 flex items-end justify-between gap-3">
+                  <span className="font-display text-[22px] font-medium tracking-[-0.025em] sm:text-[24px]">{c.v}</span>
+                  <span className={`transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${c.dark ? 'text-white/70' : 'text-black/40'}`}>↗</span>
+                </div>
+              </a>
+            ))}
+          </motion.div>
         </div>
       </section>
 
-      <section className="relative px-4 pb-14 sm:px-8 sm:pb-16 lg:px-12">
-        <div className="mx-auto grid max-w-[1460px] gap-4 lg:grid-cols-[0.72fr_1.28fr] lg:gap-5">
-          <motion.aside {...reveal(0.04)} className="relative overflow-hidden rounded-[26px] bg-[#101010] p-7 text-white shadow-[0_20px_56px_rgba(0,0,0,0.13)] sm:p-8 lg:min-h-[540px]">
+      <section className="relative px-4 pb-14 sm:px-8 sm:pb-16 lg:px-10">
+        <div className="mx-auto grid max-w-[1600px] gap-4 lg:grid-cols-[0.72fr_1.28fr] lg:gap-5">
+          <motion.aside {...reveal(0.04)} className="relative overflow-hidden rounded-[18px] bg-[#101010] p-7 text-white shadow-[0_20px_56px_rgba(0,0,0,0.13)] sm:p-8 lg:min-h-[540px]">
             <img src="/assets/kriyon-og.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center" />
             <div className="absolute inset-0 bg-black/[0.62]" aria-hidden="true" />
             <div className="relative flex h-full flex-col justify-between">
@@ -177,7 +210,7 @@ export default function ContactPage() {
                   </div>
                   <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/60 backdrop-blur-xl">Open for business</span>
                 </div>
-                <h2 className="max-w-[390px] text-[30px] font-medium leading-[1.07] tracking-[-0.04em] sm:text-[37px]">One conversation. The right capability.</h2>
+                <h2 className="max-w-[390px] text-[30px] font-medium leading-[1.07] tracking-[-0.04em] sm:text-[37px]">Tell us the outcome. We make the path clear.</h2>
                 <p className="mt-4 max-w-[370px] text-[13.5px] leading-[1.65] text-white/[0.66]">You don’t need to know the solution or which venture to choose. Tell us the outcome you want and we’ll make the path clear.</p>
               </div>
 
@@ -207,7 +240,7 @@ export default function ContactPage() {
             </div>
           </motion.aside>
 
-          <motion.div {...reveal(0.1)} className="rounded-[26px] border border-white/80 bg-white/[0.78] p-5 shadow-[0_16px_44px_rgba(22,22,22,0.05),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:p-7 lg:p-8">
+          <motion.div {...reveal(0.1)} className="rounded-[18px] border border-white/80 bg-white/[0.78] p-5 shadow-[0_16px_44px_rgba(22,22,22,0.05),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:p-7 lg:p-8">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div key="sent" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex min-h-[500px] flex-col items-center justify-center text-center">
@@ -257,8 +290,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="relative bg-[#EBEBED] px-4 py-14 sm:px-8 sm:py-16 lg:px-12">
-        <div className="mx-auto max-w-[1460px]">
+      <section className="relative px-4 py-14 sm:px-8 sm:py-16 lg:px-10">
+        <div className="mx-auto max-w-[1600px]">
           <motion.div {...reveal(0)} className="grid gap-8 border-b border-black/[0.08] pb-12 lg:grid-cols-2 lg:items-end">
             <div>
               <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-black/45">What happens next</span>
@@ -272,7 +305,7 @@ export default function ContactPage() {
               <motion.article key={item.number} {...reveal(index * 0.08)} className="group min-h-[220px] rounded-[24px] border border-white/80 bg-white/[0.68] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.035)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:bg-white sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium tracking-[0.16em] text-black/30">{item.number}</span>
-                  <span className="h-2 w-2 rounded-full bg-[#88EA15] shadow-[0_0_0_6px_rgba(136,234,21,0.12)]" />
+                  <span className="h-2 w-2 rounded-full bg-[#0A0A0A] shadow-[0_0_0_6px_rgba(136,234,21,0.12)]" />
                 </div>
                 <div className="mt-14 sm:mt-16">
                   <h3 className="text-[22px] font-medium tracking-[-0.03em]">{item.title}</h3>
@@ -284,15 +317,15 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-16 sm:px-8 sm:py-[88px] lg:px-12">
-        <div className="mx-auto grid max-w-[1460px] gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+      <section className="px-4 py-16 sm:px-8 sm:py-[88px] lg:px-10">
+        <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
           <motion.div {...reveal(0)}>
             <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-black/45">A few useful answers</span>
             <h2 className="mt-5 text-[38px] font-medium leading-[1.04] tracking-[-0.045em] sm:text-[54px]">Before we begin.</h2>
             <p className="mt-4 max-w-[350px] text-[14px] leading-[1.7] text-black/45">Still wondering about something? Message us and a real person will respond.</p>
           </motion.div>
 
-          <motion.div {...reveal(0.08)} className="overflow-hidden rounded-[26px] border border-white/80 bg-white/60 px-5 backdrop-blur-xl sm:px-7">
+          <motion.div {...reveal(0.08)} className="overflow-hidden rounded-[18px] border border-white/80 bg-white/60 px-5 backdrop-blur-xl sm:px-7">
             {FAQS.map((faq, index) => {
               const open = activeFaq === index;
               return (

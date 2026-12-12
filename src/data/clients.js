@@ -1,8 +1,8 @@
 export const clients = [
+  { name: 'Talla Jewellers', logo: '/assets/client-logos/talla-jewellers-logo.svg', size: 'wideLarge', preserveDetail: true },
   { name: 'Prem Sweets', logo: '/assets/client-showcase/prem-sweets-updated.png', size: 'large' },
   { name: 'Nimbark Organic Foods', logo: '/assets/client-showcase/nimbark-organic-hero-dark.png' },
   { name: 'Mera Halwai', logo: '/assets/client-showcase/mera-halwai.png' },
-  { name: 'THE SEAFU', logo: '/assets/client-showcase/the-seafu.png' },
   { name: 'Al Novelle', logo: '/assets/client-showcase/al-novelle.png' },
   { name: 'The Harvest Table Co.', logo: '/assets/client-showcase/harvest-table-co.png' },
   { name: 'Aura — The Beauty Club', logo: '/assets/client-logos/06-ara-the-beauty-club.png', size: 'wide' },
@@ -39,3 +39,34 @@ export const clients = [
 ];
 
 export const missingClientLogos = clients.filter((client) => !client.logo).map((client) => client.name);
+
+// Logo strip under the hero. Talla Jewellers leads.
+export const trustLogos = [
+  { name: 'Talla Jewellers', src: '/assets/client-logos/talla-jewellers-logo.svg', h: 'h-[34px] sm:h-[38px]' },
+  { name: 'HDFC Bank', src: '/assets/client-logos/03-hdfc-bank.png', h: 'h-[22px] sm:h-[24px]' },
+  { name: 'Prem Sweets', src: '/assets/client-showcase/prem-sweets-updated.png', h: 'h-[38px] sm:h-[42px]' },
+  { name: 'Nimbark Organic', src: '/assets/client-showcase/nimbark-organic-hero-dark.png', h: 'h-[22px] sm:h-[26px]' },
+  { name: 'Al Novelle', src: '/assets/client-showcase/al-novelle-dark.png', h: 'h-[22px] sm:h-[26px]' },
+  { name: 'Mera Halwai', src: '/assets/client-showcase/mera-halwai.png', h: 'h-[26px] sm:h-[30px]' },
+  { name: 'Burger Bazaar', src: '/assets/client-logos/burger-bazaar-dark.png', h: 'h-[26px] sm:h-[30px]' },
+  { name: 'Shaheen Express', src: '/assets/client-showcase/shaheen-express.png', h: 'h-[22px] sm:h-[26px]' },
+  { name: 'The Harvest Table Co.', src: '/assets/client-showcase/harvest-table-co.png', h: 'h-[26px] sm:h-[30px]' },
+  { name: 'ARA The Beauty Club', src: '/assets/client-logos/06-ara-the-beauty-club.png', h: 'h-[26px] sm:h-[30px]' },
+  { name: 'Niara Fashion', src: '/assets/client-logos/niara-fashion.png', h: 'h-[22px] sm:h-[26px]' },
+  { name: 'Mango', src: '/assets/client-showcase/mango-dark.png', h: 'h-[24px] sm:h-[28px]' },
+];
+
+// "In good company" wall. Talla Jewellers takes the place of THE SEAFU and leads.
+// Service tags come from the original site's client data.
+export const featuredClients = [
+  { id: 'talla-jewellers', service: 'Campaign · Production', name: 'Talla Jewellers', src: '/assets/client-logos/talla-jewellers-logo.svg', fit: 'h-[44px] sm:h-[51px] md:h-[57px] max-w-[172px]' },
+  { id: 'prem-sweets', service: 'Brand', name: 'Prem Sweets', src: '/assets/client-showcase/prem-sweets-updated.png', fit: 'h-[57px] sm:h-[64px] md:h-[71px] max-w-[172px]' },
+  { id: 'nimbark-organic', service: 'Branding', name: 'Nimbark Organic Foods', src: '/assets/client-showcase/nimbark-organic-hero-dark.png', fit: 'h-[28px] sm:h-[32px] md:h-[37px] max-w-[167px]' },
+  { id: 'mera-halwai', service: 'Packaging', name: 'Mera Halwai', src: '/assets/client-showcase/mera-halwai.png', fit: 'h-[32px] sm:h-[37px] md:h-[41px] max-w-[150px]' },
+  { id: 'al-novelle', service: 'Packaging', name: 'Al Novelle', src: '/assets/client-showcase/al-novelle-dark.png', fit: 'h-[28px] sm:h-[31px] md:h-[34px] max-w-[161px]' },
+  { id: 'harvest-table-co', service: 'Brand', name: 'The Harvest Table Co.', src: '/assets/client-showcase/harvest-table-co.png', fit: 'h-[32px] sm:h-[37px] md:h-[40px] max-w-[167px]' },
+  { id: 'ara-beauty-club', service: 'Digital', name: 'ARA The Beauty Club', src: '/assets/client-logos/06-ara-the-beauty-club.png', fit: 'h-[34px] sm:h-[39px] md:h-[44px] max-w-[195px]' },
+  { id: 'nd-chair-parts', service: 'Digital', name: 'ND Chair Parts', src: '/assets/client-logos/05-nd-chair-parts.png', fit: 'h-[69px] sm:h-[76px] md:h-[83px] max-w-[207px]' },
+  { id: 'burger-bazaar', service: 'Digital', name: 'Burger Bazaar', src: '/assets/client-showcase/burger-bazaar.png', fit: 'h-[32px] sm:h-[37px] md:h-[40px] max-w-[150px]' },
+  { id: 'shaheen-express', service: 'Campaign', name: 'Shaheen Express', src: '/assets/client-showcase/shaheen-express.png', fit: 'h-[32px] sm:h-[37px] md:h-[40px] max-w-[155px]' },
+];

@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import PixelatedIcon from './PixelatedIcon';
+import { PixelButton } from './ui/primitives';
+import PixelWordmark from './ui/PixelWordmark';
 import './Footer.css';
 
 const SocialIcons = {
@@ -21,23 +21,9 @@ const SocialIcons = {
   ),
 };
 
-const tickerRow1 = [
-  'Brand Strategy & Identity', 'Digital Products & Platforms', 'Creative Production',
-  'CGI, Film & Motion', 'Digital Presence & Experience', 'Business Strategy & Growth',
-  'Brand Strategy & Identity', 'Digital Products & Platforms', 'Creative Production',
-  'CGI, Film & Motion', 'Digital Presence & Experience', 'Business Strategy & Growth',
-];
-
-const tickerRow2 = [
-  'Web & App Development', 'Campaign Direction', 'AI & Automation',
-  'E-commerce & Digital Systems', 'Customer Experience', 'Technology & Product Strategy',
-  'Web & App Development', 'Campaign Direction', 'AI & Automation',
-  'E-commerce & Digital Systems', 'Customer Experience', 'Technology & Product Strategy',
-];
+const TICKER = ['Brand strategy', 'Identity systems', 'Websites', 'Apps & platforms', 'AI automation', 'Campaigns', 'Photography & film', 'CGI & 3D', 'Smart cards', 'Digital presence'];
 
 export default function Footer({ onStartConversation, onOpenLegal }) {
-  const [isHoveredStart, setIsHoveredStart] = useState(false);
-
   const handleStartProject = () => {
     const contact = document.getElementById('contact');
     if (contact) contact.scrollIntoView({ behavior: 'smooth' });
@@ -46,19 +32,6 @@ export default function Footer({ onStartConversation, onOpenLegal }) {
 
   return (
     <footer id="footer" className="kriyon-footer-section">
-      <div className="kriyon-footer-ticker-container" aria-hidden="true">
-        <div className="kriyon-footer-ticker-row">
-          <div className="kriyon-ticker-track-left">
-            {tickerRow1.map((item, index) => <span key={`${item}-${index}`} className={`kriyon-ticker-item ${index % 2 === 0 ? 'solid' : 'outline'}`}>{item}</span>)}
-          </div>
-        </div>
-        <div className="kriyon-footer-ticker-row" style={{ marginTop: '16px' }}>
-          <div className="kriyon-ticker-track-right">
-            {tickerRow2.map((item, index) => <span key={`${item}-${index}`} className={`kriyon-ticker-item ${index % 2 === 0 ? 'outline' : 'solid'}`}>{item}</span>)}
-          </div>
-        </div>
-      </div>
-
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -69,20 +42,22 @@ export default function Footer({ onStartConversation, onOpenLegal }) {
         <div className="kriyon-footer-bg-wrap" aria-hidden="true">
           <img src="/assets/kriyon-hill-render.png" alt="" className="kriyon-footer-bg-img" />
           <div className="kriyon-footer-bg-overlay" />
-          {/* Subtle Ambient Sheen across footer landscape (100% GPU accelerated) */}
-          <motion.div
-            animate={{
-              x: ['-120%', '160%'],
-              opacity: [0, 0.2, 0.35, 0.2, 0],
-            }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              repeatDelay: 6,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="absolute inset-y-0 w-[50%] pointer-events-none -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent"
-          />
+          <div className="kriyon-footer-grain" />
+        </div>
+
+        <div className="kriyon-footer-ticker" aria-hidden="true">
+          <div className="kriyon-footer-ticker-track">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="kriyon-footer-ticker-set">
+                {TICKER.map((t) => (
+                  <span key={`${copy}-${t}`} className="kriyon-footer-ticker-item">
+                    {t}
+                    <i />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="kriyon-footer-top">
@@ -95,13 +70,10 @@ export default function Footer({ onStartConversation, onOpenLegal }) {
           >
             <p className="kriyon-footer-text font-semibold">©Kriyon 2026</p>
             <p className="kriyon-footer-company">KRIYON GROUP PRIVATE LIMITED</p>
-            <p className="text-xs font-sans tracking-wide text-white/60">One group. Specialist capabilities.</p>
-            <button type="button" onClick={handleStartProject} onMouseEnter={() => setIsHoveredStart(true)} onMouseLeave={() => setIsHoveredStart(false)} className="group mt-2 inline-flex h-[52px] w-fit items-center justify-between rounded-[18px] border border-white/20 bg-white p-1.5 text-[#0A0A0A] shadow-lg transition-all duration-200 hover:bg-[#F5F5F7] active:scale-95">
-              <span className="flex h-[38px] w-[42px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-[#111] shadow-sm transition-transform group-hover:scale-105">
-                <PixelatedIcon className="h-[11px] w-[22px]" color="#FFFFFF" isHovered={isHoveredStart} />
-              </span>
-              <span className="whitespace-nowrap px-3.5 font-sans text-[14px] font-bold tracking-tight">Start a Project</span>
-            </button>
+            <p className="max-w-[260px] text-[14px] leading-[1.55] text-white/60">One group. Specialist companies for brand, technology, production and digital presence.</p>
+            <div className="mt-2">
+              <PixelButton tone="light" onClick={handleStartProject}>Start a project</PixelButton>
+            </div>
           </motion.div>
 
           <motion.div
@@ -112,8 +84,8 @@ export default function Footer({ onStartConversation, onOpenLegal }) {
             className="kriyon-footer-col col-contact"
           >
             <p className="kriyon-footer-nav-title">Registered Office &amp; Contact</p>
-            <a href="tel:+919622121100" className="kriyon-footer-text transition-colors hover:text-[#88EA15]">+91 96221 21100</a>
-            <a href="mailto:hello@kriyongroup.com" className="kriyon-footer-text break-all transition-colors hover:text-[#88EA15]">hello@kriyongroup.com</a>
+            <a href="tel:+919622121100" className="kriyon-footer-text transition-colors hover:text-white/60">+91 96221 21100</a>
+            <a href="mailto:hello@kriyongroup.com" className="kriyon-footer-text break-all transition-colors hover:text-white/60">hello@kriyongroup.com</a>
             <p className="kriyon-footer-address hidden sm:block">Room No. 2, First Floor, Tawi Enclave, Vill Nandini, Gol Gujral, Jammu 180002, J&amp;K</p>
             <p className="kriyon-footer-address sm:hidden">Jammu 180002, J&amp;K, India</p>
           </motion.div>
@@ -128,13 +100,18 @@ export default function Footer({ onStartConversation, onOpenLegal }) {
             <nav className="kriyon-footer-nav" aria-label="Footer navigation">
               <strong className="kriyon-footer-nav-title">Explore</strong>
               <a href="/">Home</a>
-              <a href="/#what-we-do">What We Do</a>
+              <a href="/#clients">Clients</a>
               <a href="/#ventures">Ventures</a>
               <a href="/#why-kriyon">Why Kriyon</a>
+              <a href="/#what-we-do">Services</a>
+              <a href="/#vision">Vision</a>
               <a href="/contact">Contact</a>
-              <a href="https://repixelx.com/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-block">Explore RepixelX ↗</a>
-              <a href="https://www.kriyonmedia.com/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-block">Visit Kriyon Media ↗</a>
-              <a href="https://onelink.cards/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-block">Explore OneLink ↗</a>
+            </nav>
+            <nav className="kriyon-footer-nav kriyon-footer-nav-ventures" aria-label="Kriyon ventures">
+              <strong className="kriyon-footer-nav-title">Ventures</strong>
+              <a href="https://repixelx.com/" target="_blank" rel="noopener noreferrer">RepixelX Studio ↗</a>
+              <a href="https://www.kriyonmedia.com/" target="_blank" rel="noopener noreferrer">Kriyon Media ↗</a>
+              <a href="https://onelink.cards/" target="_blank" rel="noopener noreferrer">OneLink Cards ↗</a>
             </nav>
           </motion.div>
 
@@ -147,7 +124,7 @@ export default function Footer({ onStartConversation, onOpenLegal }) {
           >
             <div className="kriyon-footer-nav">
               <strong className="kriyon-footer-nav-title">Legal</strong>
-              <button type="button" onClick={() => onOpenLegal?.('terms')}>Legal Centre Overview</button>
+              <button type="button" onClick={() => onOpenLegal?.('terms')} className="kriyon-footer-legal-cta">Open Legal Centre ↗</button>
               <button type="button" onClick={() => onOpenLegal?.('terms')} className="sm:hidden">Terms &amp; Privacy Policy</button>
               <button type="button" onClick={() => onOpenLegal?.('refund')} className="sm:hidden">Refund &amp; Policies</button>
               
@@ -171,7 +148,7 @@ export default function Footer({ onStartConversation, onOpenLegal }) {
             transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="kriyon-footer-bottom-left"
           >
-            <img src="/assets/kriyon-wordmark-white.png" alt="KRIYON" className="kriyon-footer-massive-logo" />
+            <div className="kriyon-footer-pixel-logo"><PixelWordmark cols={110} ink="#FFFFFF" /></div>
             <a href="https://repixelx.com" target="_blank" rel="noopener noreferrer" className="kriyon-footer-powered">
               <span>Designed &amp; developed in creative partnership with</span>
               <img src="/repixelx-studio-logo.webp" alt="RepixelX Studio" className="kriyon-footer-repixelx-logo" />

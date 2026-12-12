@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { X, ArrowLeft, Building2, ShieldCheck, FileText, ChevronRight } from 'lucide-react';
+import { X, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import PixelWordmark from './ui/PixelWordmark';
 import {
   COMPANY_NAME,
   COMPANY_CIN,
@@ -76,6 +78,7 @@ const TABS = [
 export default function LegalCentreModal({ isOpen, initialTab = 'terms', onClose }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const scrollContainerRef = useRef(null);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (initialTab) {
@@ -116,243 +119,201 @@ export default function LegalCentreModal({ isOpen, initialTab = 'terms', onClose
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({ top: 0, behavior: 'instant' });
     }
+    setProgress(0);
   }, [activeTab]);
+
+  const onScroll = (e) => {
+    const el = e.currentTarget;
+    const max = el.scrollHeight - el.clientHeight;
+    setProgress(max > 0 ? el.scrollTop / max : 0);
+  };
 
   if (!isOpen) return null;
 
   const currentTabData = TABS.find((t) => t.id === activeTab) || TABS[0];
 
+  const idx = TABS.findIndex((t) => t.id === currentTabData.id);
+  const next = TABS[(idx + 1) % TABS.length];
+
   return (
-    <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/80 backdrop-blur-md transition-all duration-300 animate-fadeIn"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.35 }}
+      className="fixed inset-0 z-[9999] bg-[#EDEDEB] text-[#0A0A0A]"
       data-lenis-prevent="true"
-      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Legal Centre"
     >
-      {/* Modal Shell Container */}
+      {/* Top bar */}
+      <header className="absolute inset-x-0 top-0 z-30 border-b border-black/[0.1] bg-[#EDEDEB]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-8 lg:px-10">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[#0A0A0A]">
+              <img src="/assets/kriyon-icon.png" alt="" className="h-4 w-4 object-contain" />
+            </span>
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.12em]">
+              Kriyon Group <span className="text-black/40">// Legal Centre</span>
+            </span>
+          </div>
+          <div className="hidden font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45 md:block">
+            {currentTabData.num} / {String(TABS.length).padStart(2, '0')} · {currentTabData.label}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onClose}
+              type="button"
+              className="hidden h-9 items-center gap-2 rounded-[11px] border border-black/[0.12] px-3.5 font-display text-[13.5px] font-medium transition-colors hover:bg-black hover:text-white sm:inline-flex"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to website
+            </button>
+            <button
+              onClick={onClose}
+              type="button"
+              aria-label="Close legal centre"
+              className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-[#0A0A0A] text-white transition-transform active:scale-95"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        <div className="h-px w-full bg-transparent">
+          <div className="h-px bg-[#0A0A0A] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
+        </div>
+      </header>
+
       <div
-        className="relative w-full max-w-[1400px] h-[94vh] sm:h-[92vh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-neutral-200"
+        ref={scrollContainerRef}
+        onScroll={onScroll}
+        className="h-full overflow-y-auto overscroll-contain pt-16"
         data-lenis-prevent="true"
-        onClick={(e) => e.stopPropagation()}
+        style={{ WebkitOverflowScrolling: 'touch' }}
       >
-        {/* TOP BAR / HEADER */}
-        <header className="shrink-0 h-16 sm:h-18 px-4 sm:px-8 border-b border-neutral-200/90 bg-white flex items-center justify-between z-20 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
-          <div className="flex items-center gap-3.5">
-            <div className="w-9 h-9 rounded-xl bg-black flex items-center justify-center overflow-hidden shrink-0 shadow-sm border border-neutral-300">
-              <img
-                src="/assets/kriyon-icon.png"
-                alt="Kriyon"
-                className="w-5 h-5 object-contain"
-              />
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-10">
+          {/* Masthead */}
+          <section className="pb-10 pt-10 sm:pt-14">
+            <PixelWordmark text="LEGAL CENTRE" fontPx={20} cell={7} weight={700} />
+            <div className="mt-6 grid grid-cols-2 gap-4 border-t border-black/[0.12] pt-4 font-mono text-[10.5px] uppercase leading-[1.6] tracking-[0.12em] text-black/45 sm:grid-cols-4">
+              <span>Entity<br /><span className="text-black">{COMPANY_NAME}</span></span>
+              <span>CIN<br /><span className="text-black">{COMPANY_CIN}</span></span>
+              <span>Last updated<br /><span className="text-black">{LAST_UPDATED}</span></span>
+              <span className="sm:text-right">Jurisdiction<br /><span className="text-black">{JURISDICTION}</span></span>
             </div>
-            <div>
-              <span className="block text-sm sm:text-base font-bold text-neutral-900 leading-tight tracking-tight">
-                {COMPANY_NAME}
-              </span>
-              <span className="block text-xs text-neutral-500 font-mono">
-                Official Legal Centre · CIN: {COMPANY_CIN}
-              </span>
-            </div>
+          </section>
+
+          {/* Mobile doc selector */}
+          <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`shrink-0 rounded-[10px] px-3 py-2 font-mono text-[10.5px] uppercase tracking-[0.1em] ${
+                  activeTab === tab.id ? 'bg-[#0A0A0A] text-white' : 'border border-black/[0.12] text-black/60'
+                }`}
+              >
+                {tab.num} {tab.label}
+              </button>
+            ))}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              onClick={onClose}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-300 bg-neutral-50 hover:bg-neutral-100 text-neutral-800 text-xs sm:text-sm font-semibold transition-all shadow-sm"
-              type="button"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to website</span>
-            </button>
-            <button
-              onClick={onClose}
-              className="w-8 h-8 rounded-full border border-neutral-300 bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 transition-colors"
-              aria-label="Close modal"
-              type="button"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </header>
-
-        {/* MAIN BODY: SIDEBAR + SCROLLABLE DOCUMENT VIEW */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[290px_1fr] min-h-0 bg-white">
-          {/* LEFT SIDEBAR (STICKY ON DESKTOP, COMPACT LIST ON MOBILE) */}
-          <aside
-            className="hidden lg:flex flex-col border-r border-neutral-200 bg-neutral-50/70 overflow-y-auto select-none"
-            data-lenis-prevent="true"
-          >
-            {/* Sidebar Header */}
-            <div className="p-6 border-b border-neutral-200 bg-white">
-              <h3 className="text-base font-bold text-neutral-900 tracking-tight">
-                Legal Centre
-              </h3>
-              <p className="text-xs text-neutral-600 mt-1 font-medium">
-                {COMPANY_NAME}
-              </p>
-              <div className="mt-4 pt-3 border-t border-neutral-100">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-semibold block">
-                  Last Updated
-                </span>
-                <span className="text-xs font-semibold text-neutral-700 mt-0.5 block">
-                  {LAST_UPDATED}
-                </span>
-              </div>
-            </div>
-
-            {/* Document Navigation Tabs */}
-            <div className="p-4 flex-1">
-              <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-bold px-3 mb-2.5">
-                Statutory Documents
-              </p>
-              <nav className="flex flex-col gap-1.5" aria-label="Policies">
-                {TABS.map((tab) => {
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center justify-between text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                        isActive
-                          ? 'bg-white text-neutral-950 font-bold shadow-sm border-l-4 border-[#88EA15]'
-                          : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100/80 border-l-4 border-transparent'
-                      }`}
-                      type="button"
-                    >
-                      <div className="flex items-center gap-2.5 truncate">
-                        <span className={`text-xs font-mono ${isActive ? 'text-black font-bold' : 'text-neutral-400'}`}>
-                          {tab.num}
+          <div className="grid grid-cols-1 gap-6 pb-16 lg:grid-cols-12">
+            {/* Index */}
+            <aside className="hidden lg:col-span-4 lg:block xl:col-span-3">
+              <div className="sticky top-24">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45">Documents</p>
+                <nav className="mt-3 border-t border-black/[0.12]" aria-label="Legal documents">
+                  {TABS.map((tab) => {
+                    const on = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveTab(tab.id)}
+                        className="group relative flex w-full items-baseline gap-4 border-b border-black/[0.12] py-4 text-left"
+                      >
+                        <span className={`font-mono text-[10.5px] tracking-[0.12em] ${on ? 'text-black' : 'text-black/35'}`}>{tab.num}</span>
+                        <span
+                          className={`font-display text-[19px] font-medium tracking-[-0.025em] transition-colors duration-300 ${
+                            on ? 'text-black' : 'text-black/40 group-hover:text-black/75'
+                          }`}
+                        >
+                          {tab.label}
                         </span>
-                        <span className="truncate">{tab.label}</span>
-                      </div>
-                      <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${isActive ? 'text-black translate-x-0.5' : 'text-neutral-400 opacity-40'}`} />
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
+                        {on && <motion.span layoutId="legal-active" className="absolute -left-0 bottom-[-1px] h-px w-full bg-[#0A0A0A]" />}
+                      </button>
+                    );
+                  })}
+                </nav>
 
-            {/* Sidebar Bottom: Corporate Details Box */}
-            <div className="p-5 border-t border-neutral-200 bg-white text-xs space-y-2">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
-                Registered Office
-              </p>
-              <p className="text-neutral-700 leading-relaxed font-sans">
-                Room No. 2, First Floor, Tawi Enclave, Vill Nandini, Gol Gujral, Jammu, J&amp;K – 180002
-              </p>
-              <div className="pt-2 border-t border-neutral-100 text-[11px] font-mono text-neutral-500 space-y-0.5">
-                <div>CIN: <span className="text-neutral-800 font-bold">{COMPANY_CIN}</span></div>
-                <div>GSTIN: <span className="text-neutral-800">{COMPANY_GSTIN}</span></div>
-                <div>Email: <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 hover:underline">{CONTACT_EMAIL}</a></div>
-                <div>Phone: <span className="text-neutral-800">{CONTACT_PHONE}</span></div>
-              </div>
-            </div>
-          </aside>
-
-          {/* MOBILE TABS SELECTOR (VISIBLE ONLY ON SMALL SCREENS) */}
-          <div className="lg:hidden shrink-0 border-b border-neutral-200 bg-neutral-100/90 p-2 overflow-x-auto flex gap-1.5 scrollbar-none" data-lenis-prevent="true">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                    isActive
-                      ? 'bg-black text-white shadow-sm'
-                      : 'bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-50'
-                  }`}
-                  type="button"
-                >
-                  {tab.num} · {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* RIGHT SCROLLABLE DOCUMENT CONTAINER (100% UNLOCKED SCROLL) */}
-          <main
-            id="legal-scroll-container"
-            ref={scrollContainerRef}
-            className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white px-5 sm:px-10 lg:px-14 py-8 select-text"
-            data-lenis-prevent="true"
-            style={{ WebkitOverflowScrolling: 'touch' }}
-          >
-            {/* HERO BANNER WITH 3D BACKGROUND */}
-            <div className="relative rounded-2xl overflow-hidden border border-neutral-200/80 mb-8 bg-neutral-950 text-white min-h-[160px] sm:min-h-[190px] flex flex-col justify-end p-6 sm:p-8 shadow-sm">
-              <img
-                src="/assets/legal-heroimage.png"
-                alt=""
-                className="absolute inset-0 w-full h-full object-cover object-[center_60%] opacity-40 mix-blend-luminosity pointer-events-none"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/70 to-transparent pointer-events-none" />
-
-              <div className="relative z-10 space-y-2">
-                <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-[#88EA15] font-bold">
-                  {currentTabData.docNum}
-                </span>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-                  {currentTabData.title}
-                </h1>
-                <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl leading-relaxed">
-                  {currentTabData.description}
-                </p>
-
-                {/* Statutory Meta Strip */}
-                <div className="pt-4 border-t border-white/10 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-mono text-neutral-400">
-                  <div>
-                    <span className="text-neutral-500 uppercase tracking-wider">Effective:</span>{' '}
-                    <span className="text-white font-medium">{LAST_UPDATED}</span>
+                <div className="mt-8 rounded-[18px] bg-[#0B0B0C] p-5 text-white">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/45">Registered office</p>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-white/80">{REGISTERED_OFFICE}</p>
+                  <div className="mt-4 space-y-1 border-t border-white/10 pt-4 font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/50">
+                    <div>GSTIN <span className="text-white">{COMPANY_GSTIN}</span></div>
+                    <div>PAN <span className="text-white">{COMPANY_PAN}</span></div>
                   </div>
-                  <div>
-                    <span className="text-neutral-500 uppercase tracking-wider">Jurisdiction:</span>{' '}
-                    <span className="text-white font-medium">{JURISDICTION}</span>
-                  </div>
-                  <div>
-                    <span className="text-neutral-500 uppercase tracking-wider">Entity CIN:</span>{' '}
-                    <span className="text-white font-medium">{COMPANY_CIN}</span>
-                  </div>
-                  <div>
-                    <span className="text-neutral-500 uppercase tracking-wider">GSTIN:</span>{' '}
-                    <span className="text-white font-medium">{COMPANY_GSTIN}</span>
-                  </div>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="mt-5 inline-flex h-10 items-center gap-2 rounded-[12px] bg-white pl-3.5 pr-3 font-display text-[13.5px] font-medium text-black"
+                  >
+                    {CONTACT_EMAIL} <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
-            </div>
+            </aside>
 
-            {/* TAB CONTENT RENDERING */}
-            <div className="legal-doc-body max-w-4xl text-neutral-800 pb-16">
-              {activeTab === 'terms' && <TermsDocument />}
-              {activeTab === 'privacy' && <PrivacyDocument />}
-              {activeTab === 'refund' && <RefundDocument />}
-              {activeTab === 'cookies' && <CookieDocument />}
-              {activeTab === 'disclaimer' && <DisclaimerDocument />}
-              {activeTab === 'grievance' && <GrievanceDocument />}
-            </div>
-
-            {/* BOTTOM LEGAL SHELL FOOTER */}
-            <div className="mt-12 pt-8 border-t border-neutral-200 text-center text-xs text-neutral-500 space-y-3 pb-8">
-              <p className="font-medium text-neutral-700">
-                © 2026 {COMPANY_NAME} · CIN: {COMPANY_CIN} · Registered under Companies Act, 2013
-              </p>
-              <div className="flex flex-wrap justify-center gap-3 font-semibold text-neutral-600">
-                {TABS.map((t) => (
-                  <button
-                    key={t.id}
-                    onClick={() => setActiveTab(t.id)}
-                    className="hover:text-black underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
-                    type="button"
-                  >
-                    {t.label}
-                  </button>
-                ))}
+            {/* Document */}
+            <motion.article
+              key={currentTabData.id}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-[18px] border border-black/[0.07] bg-white lg:col-span-8 xl:col-span-9"
+            >
+              <div className="border-b border-black/[0.07] p-6 sm:p-10">
+                <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45">
+                  <span className="flex items-center gap-2"><span className="h-[5px] w-[5px] bg-black" />{currentTabData.docNum}</span>
+                  <span className="hidden sm:block">Effective {LAST_UPDATED}</span>
+                </div>
+                <h1 className="mt-8 max-w-[820px] font-display text-[34px] font-medium leading-[1.05] tracking-[-0.04em] sm:text-[48px]">
+                  {currentTabData.title}
+                </h1>
+                <p className="mt-4 max-w-[640px] text-[16px] leading-[1.6] text-black/55">{currentTabData.description}</p>
               </div>
-              <p className="text-[11px] font-mono text-neutral-400">
-                All statutory disputes are subject to the exclusive jurisdiction of the competent courts in Jammu, J&amp;K, India.
-              </p>
-            </div>
-          </main>
+
+              <div className="legal-doc-body max-w-[860px] px-6 py-8 text-neutral-800 sm:px-10 sm:py-10">
+                {activeTab === 'terms' && <TermsDocument />}
+                {activeTab === 'privacy' && <PrivacyDocument />}
+                {activeTab === 'refund' && <RefundDocument />}
+                {activeTab === 'cookies' && <CookieDocument />}
+                {activeTab === 'disclaimer' && <DisclaimerDocument />}
+                {activeTab === 'grievance' && <GrievanceDocument />}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab(next.id)}
+                className="group flex w-full items-center justify-between border-t border-black/[0.07] p-6 text-left transition-colors hover:bg-[#F6F6F4] sm:p-10"
+              >
+                <span>
+                  <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-black/45">Next document · {next.num}</span>
+                  <span className="mt-2 block font-display text-[26px] font-medium tracking-[-0.03em] sm:text-[32px]">{next.title}</span>
+                </span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#0A0A0A] text-white transition-transform duration-500 group-hover:translate-x-1">
+                  <ArrowUpRight className="h-5 w-5" />
+                </span>
+              </button>
+            </motion.article>
+          </div>
+
+          <footer className="flex flex-col gap-2 border-t border-black/[0.12] py-6 font-mono text-[10.5px] uppercase tracking-[0.1em] text-black/45 sm:flex-row sm:justify-between">
+            <span>© 2026 {COMPANY_NAME} · Registered under Companies Act, 2013</span>
+            <span>Grievance officer · {GRIEVANCE_OFFICER}</span>
+          </footer>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

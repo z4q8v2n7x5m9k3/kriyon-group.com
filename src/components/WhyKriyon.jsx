@@ -2,6 +2,8 @@ import { Network } from 'lucide-react';
 import { motion } from 'framer-motion';
 import PixelatedIcon from './PixelatedIcon';
 import PixelText from './PixelText';
+import PixelDissolve from './ui/PixelDissolve';
+import { PixelEyebrow } from './ui/primitives';
 
 const reveal = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -14,67 +16,58 @@ export default function WhyKriyon() {
   return (
     <section
       id="why-kriyon"
-      className="relative w-full max-w-full overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(190,220,245,0.36),transparent_34%),linear-gradient(180deg,#EBEBED_0%,#F3F5F5_52%,#EBEBED_100%)] text-[#0A0A0A] py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12"
+      className="relative w-full max-w-full overflow-hidden text-[#0A0A0A] py-20 sm:py-28 px-4 sm:px-8 lg:px-10"
     >
-      <div className="relative w-full max-w-[1460px] mx-auto min-w-0">
+      <div className="relative w-full max-w-[1600px] mx-auto min-w-0">
 
-        {/* Section Header */}
-        <motion.div {...reveal(0)} className="mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2.5 mb-4 select-none">
-            <PixelatedIcon className="w-[20px] h-[10.5px]" color="#111111" />
-            <span className="text-[12px] sm:text-[13px] font-sans font-medium tracking-[0.18em] text-[#111111] uppercase">
-              <PixelText text="04 // WHY KRIYON" delay={0.06} mode="birth" />
-            </span>
+        <motion.div {...reveal(0)} className="mb-10 flex flex-col gap-6 border-t border-black/[0.12] pt-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <PixelEyebrow>03 // Why Kriyon</PixelEyebrow>
+            <PixelDissolve as="h2" className="mt-6 font-display text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[38px]">
+              More capability. <span className="text-black/35">Less complexity.</span>
+            </PixelDissolve>
           </div>
-          <h2 className="text-[26px] sm:text-[32px] md:text-[36px] lg:text-[40px] font-medium tracking-[-0.03em] text-[#0A0A0A] leading-[1.12] font-sans max-w-none">
-            <PixelText text="More capability. Less complexity." delay={0.12} stagger={0.06} mode="birth" />
-          </h2>
-          <p className="text-[14px] sm:text-[15px] lg:text-[15.5px] xl:text-[16px] text-[#555555] font-normal leading-[1.55] mt-3 font-sans w-full max-w-none whitespace-normal lg:whitespace-nowrap">
-            <PixelText
-              text="Work with one group while accessing specialist capabilities across brand, technology, production and digital presence."
-              delay={0.3}
-              stagger={0.04}
-              mode="birth"
-            />
+          <p className="max-w-[380px] text-[15px] leading-[1.6] text-black/55 sm:text-right">
+            Work with one group while accessing specialist capabilities across brand, technology, production and digital presence.
           </p>
         </motion.div>
 
         {/* 4-Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-stretch">
 
           {/* CARD 01 — Frosted Glass White: 1 GROUP */}
-          <motion.div {...reveal(0.04)} className="relative isolate lg:col-span-3 overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#55585A] p-6 sm:p-7 flex flex-col justify-between min-h-[390px] sm:min-h-[420px] text-white border border-white/20 shadow-[0_14px_38px_rgba(0,0,0,0.12)]">
+          <motion.div {...reveal(0.04)} className="relative isolate lg:col-span-3 overflow-hidden rounded-[18px] bg-[#55585A] p-6 sm:p-7 flex flex-col justify-between min-h-[440px] text-white border border-white/20">
             <img src="/assets/one-group-core.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-95 brightness-[0.78] contrast-[1.08]" loading="lazy" />
             <div className="absolute inset-0 -z-10 bg-black/[0.34]" aria-hidden="true" />
             <div className="flex items-center justify-between gap-3">
               <div className="w-9 h-9 rounded-[12px] bg-[#111111] flex items-center justify-center">
-                <Network className="w-4 h-4 text-[#88EA15] stroke-[2]" />
+                <Network className="w-4 h-4 text-[#FFFFFF] stroke-[2]" />
               </div>
-              <span className="text-[11px] font-sans font-medium tracking-[0.14em] text-white/80 uppercase drop-shadow-sm">
+              <span className="font-mono text-[10.5px] font-medium tracking-[0.12em] text-white/80 uppercase">
                 <PixelText text="ONE RELATIONSHIP" delay={0.06} mode="birth" />
               </span>
             </div>
 
             <div className="my-auto py-5">
-              <span className="text-[46px] sm:text-[54px] font-bold text-white tracking-[-0.045em] leading-none font-sans block drop-shadow-[0_3px_18px_rgba(0,0,0,0.55)]">
+              <span className="text-[46px] sm:text-[54px] font-medium text-white tracking-[-0.045em] leading-none font-display block">
                 <PixelText text="1 GROUP" delay={0.1} mode="birth" />
               </span>
-              <p className="text-[13.5px] text-white/90 font-normal leading-[1.55] font-sans mt-3 max-w-[230px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+              <p className="text-[14.5px] text-white/80 font-normal leading-[1.55] font-sans mt-3 max-w-[230px]">
                 One point of accountability across multiple specialist capabilities.
               </p>
             </div>
 
             <div className="pt-4 border-t border-white/30 flex items-center justify-between">
-              <span className="text-[12px] text-white font-semibold font-sans block tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/85 block">
                 Less coordination. Clearer execution.
               </span>
             </div>
           </motion.div>
 
           {/* CARD 02 — Stacked: 3 Ventures */}
-          <motion.div {...reveal(0.1)} className="lg:col-span-3 flex flex-col gap-4 sm:gap-5">
+          <motion.div {...reveal(0.1)} className="lg:col-span-3 flex flex-col gap-4">
             {/* Top: avatars + 3 VENTURES */}
-            <div className="relative isolate overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#111111] p-5 sm:p-6 border border-black/[0.05] flex-1 flex flex-col justify-between min-h-[286px] text-white">
+            <div className="relative isolate overflow-hidden rounded-[16px] bg-[#111111] p-5 sm:p-6 border border-black/[0.05] flex-1 flex flex-col justify-between min-h-[286px] text-white">
               <img
                 src="/assets/three-ventures-core.jpg"
                 alt="Kriyon specialist ventures"
@@ -83,19 +76,19 @@ export default function WhyKriyon() {
               />
               <div className="absolute inset-0 -z-10 bg-black/[0.58] backdrop-blur-[1.5px]" aria-hidden="true" />
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-sans font-medium tracking-[0.14em] text-white/65 uppercase block">
+                <span className="font-mono text-[10.5px] font-medium tracking-[0.12em] text-white/65 uppercase block">
                   <PixelText text="SPECIALIST DEPTH" delay={0.08} mode="birth" />
                 </span>
               </div>
 
               <div className="flex items-center justify-center py-4">
-                <div className="inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-[16px] border border-white/20 bg-black/35 backdrop-blur-xl shadow-lg">
+                <div className="inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-[16px] border border-white/20 bg-black/35 backdrop-blur-xl">
                   <PixelatedIcon className="h-[10px] w-[20px]" color="#FFFFFF" />
                 </div>
               </div>
 
               <div className="text-center">
-                <span className="text-[30px] sm:text-[34px] font-bold text-white tracking-tight leading-none font-sans block drop-shadow-lg">
+                <span className="text-[30px] sm:text-[34px] font-medium text-white tracking-[-0.04em] leading-none font-display block">
                   <PixelText text="3 VENTURES" delay={0.12} mode="birth" />
                 </span>
                 <span className="text-[12px] text-white/70 font-sans mt-1.5 block">
@@ -105,20 +98,20 @@ export default function WhyKriyon() {
             </div>
 
             {/* Bottom: text sub-card */}
-            <div className="rounded-[20px] sm:rounded-[22px] bg-white/[0.68] backdrop-blur-xl p-4 sm:p-5 border border-white/90 shadow-[0_8px_24px_rgba(0,0,0,0.035)] flex items-center justify-between">
-              <p className="text-[13px] sm:text-[13.5px] text-[#1E1E24] font-medium leading-[1.45] font-sans">
+            <div className="rounded-[16px] bg-white p-5 border border-black/[0.07] flex items-center justify-between">
+              <p className="text-[14px] text-black/70 font-normal leading-[1.55] font-sans">
                 Focused teams for brand &amp; technology, creative production and digital presence—working as one when the brief demands it.
               </p>
             </div>
           </motion.div>
 
           {/* CARD 03 — Light: Radial dial */}
-          <motion.div {...reveal(0.16)} className="lg:col-span-3 rounded-[24px] sm:rounded-[28px] bg-[#DDE2E6]/75 backdrop-blur-2xl p-6 sm:p-7 border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.045)] flex flex-col justify-between min-h-[390px] sm:min-h-[420px]">
+          <motion.div {...reveal(0.16)} className="lg:col-span-3 rounded-[18px] bg-[#F6F6F4] p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between min-h-[440px]">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-sans font-medium tracking-[0.14em] text-[#55555A] uppercase">
+              <span className="font-mono text-[10.5px] font-medium tracking-[0.12em] text-[#55555A] uppercase">
                 CONNECTED CAPABILITY
               </span>
-              <div className="w-2 h-2 rounded-full bg-[#88EA15]" />
+              <div className="w-2 h-2 bg-[#0A0A0A]" />
             </div>
 
             {/* Radial SVG */}
@@ -140,29 +133,29 @@ export default function WhyKriyon() {
                     );
                   })}
                 </svg>
-                <div className="absolute w-12 h-12 rounded-full bg-[#111111] flex items-center justify-center shadow-md border-2 border-white">
-                  <PixelatedIcon className="w-[18px] h-[9px]" color="#88EA15" />
+                <div className="absolute w-12 h-12 rounded-full bg-[#111111] flex items-center justify-center border-2 border-white">
+                  <PixelatedIcon className="w-[18px] h-[9px]" color="#FFFFFF" />
                 </div>
               </div>
             </div>
 
             <div className="pt-4 border-t border-black/[0.07]">
-              <span className="text-[15px] sm:text-[16px] font-bold text-[#0A0A0A] tracking-tight leading-snug font-sans block">
+              <span className="text-[15px] sm:text-[16px] font-medium text-[#0A0A0A] tracking-[-0.02em] leading-snug font-display block">
                 <PixelText text="BUILD → CREATE → CONNECT" delay={0.1} mode="birth" />
               </span>
-              <p className="text-[12.5px] text-[#555555] font-normal leading-relaxed font-sans mt-1.5">
+              <p className="text-[14px] text-black/55 font-normal leading-relaxed font-sans mt-1.5">
                 From identity and digital products to campaigns and customer action.
               </p>
-              <span className="text-[12px] text-[#111111] font-semibold font-sans mt-1.5 block">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-black mt-3 block">
                 Built to work together.
               </span>
             </div>
           </motion.div>
 
           {/* CARD 04 — White: One Brief */}
-          <motion.div {...reveal(0.22)} className="lg:col-span-3 rounded-[24px] sm:rounded-[28px] bg-white p-6 sm:p-7 border border-black/[0.05] flex flex-col justify-between min-h-[390px] sm:min-h-[420px] shadow-[0_8px_30px_rgba(0,0,0,0.035)]">
+          <motion.div {...reveal(0.22)} className="lg:col-span-3 rounded-[18px] bg-white p-6 sm:p-7 border border-black/[0.07] flex flex-col justify-between min-h-[440px]">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-sans font-medium tracking-[0.14em] text-[#888888] uppercase">
+              <span className="font-mono text-[10.5px] font-medium tracking-[0.12em] text-[#888888] uppercase">
                 BUILT AROUND THE REQUIREMENT
               </span>
               {/* Quotation badge */}
@@ -174,16 +167,16 @@ export default function WhyKriyon() {
             </div>
 
             <div className="my-auto py-5">
-              <span className="text-[36px] sm:text-[42px] font-bold text-[#0A0A0A] tracking-tight leading-none font-sans block">
+              <span className="text-[36px] sm:text-[42px] font-medium text-[#0A0A0A] tracking-[-0.045em] leading-none font-display block">
                 <PixelText text="ONE BRIEF" delay={0.1} mode="birth" />
               </span>
-              <p className="text-[13.5px] text-[#444444] font-normal leading-[1.55] font-sans mt-3">
+              <p className="text-[14.5px] text-black/60 font-normal leading-[1.55] font-sans mt-3">
                 Bring us the problem. Kriyon brings the right capability to the table.
               </p>
             </div>
 
             <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between">
-              <span className="text-[12px] text-[#888888] font-normal font-sans leading-relaxed block">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-black/50 leading-relaxed block">
                 You don't need to choose the venture first.
               </span>
             </div>

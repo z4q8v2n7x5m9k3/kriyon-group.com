@@ -2,9 +2,9 @@ export function ClauseHeading({ id, num, title }) {
   return (
     <h2
       id={id}
-      className="mt-10 flex scroll-mt-32 flex-wrap items-baseline gap-x-3 gap-y-2 border-b border-neutral-200 pb-3 text-[1.125rem] font-semibold leading-snug tracking-tight text-neutral-900 first:mt-0 sm:mt-12 sm:pb-3.5 sm:text-[1.1875rem]"
+      className="mt-10 flex scroll-mt-32 flex-wrap items-baseline gap-x-3 gap-y-2 border-b border-black/[0.08] pb-3 font-display text-[21px] font-medium leading-snug tracking-[-0.025em] text-[#0A0A0A] first:mt-0 sm:mt-14 sm:pb-4 sm:text-[24px]"
     >
-      <span className="inline-flex h-7 min-w-[2rem] shrink-0 items-center justify-center rounded border border-neutral-200 bg-white px-2 text-[13px] font-semibold tabular-nums text-neutral-700 shadow-sm">
+      <span className="inline-flex h-6 min-w-[2rem] shrink-0 items-center justify-center rounded-[6px] bg-[#0A0A0A] px-2 font-mono text-[11px] font-medium tabular-nums text-white">
         {num}
       </span>
       <span className="min-w-0 flex-1">{title}</span>
@@ -14,7 +14,7 @@ export function ClauseHeading({ id, num, title }) {
 
 export function ClauseSub({ children }) {
   return (
-    <h3 className="mt-5 text-[15px] font-semibold leading-snug text-neutral-800">{children}</h3>
+    <h3 className="mt-6 font-display text-[16.5px] font-medium leading-snug tracking-[-0.015em] text-[#0A0A0A]">{children}</h3>
   );
 }
 
@@ -37,7 +37,7 @@ const hbStyles = {
 export function HighlightBox({ variant = "neutral", children }) {
   return (
     <div
-      className={`my-5 max-w-[72ch] rounded-md border border-neutral-200/90 py-3.5 pl-4 pr-4 text-[15px] leading-[1.6] border-l-[3px] shadow-sm ${hbStyles[variant] || hbStyles.neutral}`}
+      className={`my-5 max-w-[72ch] rounded-md border border-neutral-200/90 py-3.5 pl-4 pr-4 text-[15px] leading-[1.6] border-l-[3px] ${hbStyles[variant] || hbStyles.neutral}`}
     >
       {children}
     </div>
@@ -46,7 +46,7 @@ export function HighlightBox({ variant = "neutral", children }) {
 
 export function InfoTable({ children }) {
   return (
-    <div className="my-5 w-full max-w-full overflow-x-auto rounded-md border border-neutral-200 shadow-sm">
+    <div className="my-5 w-full max-w-full overflow-x-auto rounded-md border border-neutral-200">
       <table className="w-full min-w-[320px] border-collapse text-left text-[15px] text-neutral-600">
         {children}
       </table>
@@ -98,7 +98,7 @@ export function InfoTd({ children, bold, className = "" }) {
 
 export function CorpCard({ title, children }) {
   return (
-    <div className="my-6 w-full rounded-lg border border-neutral-200 bg-white px-5 py-6 shadow-sm sm:px-7 sm:py-7">
+    <div className="my-6 w-full rounded-lg border border-neutral-200 bg-white px-5 py-6 sm:px-7 sm:py-7">
       <div className="mb-5 border-b border-neutral-100 pb-3 text-[16px] font-semibold tracking-tight text-neutral-900">
         {title}
       </div>
@@ -128,7 +128,7 @@ export function LegalList({ items }) {
       {items.map((item, i) => (
         <li
           key={i}
-          className="relative pl-5 text-[16px] leading-[1.65] text-neutral-600 before:absolute before:left-0 before:top-[0.55em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-neutral-400 before:content-['']"
+          className="relative pl-5 text-[16px] leading-[1.65] text-neutral-600 before:absolute before:left-0 before:top-[0.55em] before:h-1.5 before:w-1.5 before:bg-black/40 before:content-['']"
         >
           {item}
         </li>
@@ -143,7 +143,7 @@ export function CheckList({ items }) {
       {items.map((item, i) => (
         <li
           key={i}
-          className="relative pl-7 text-[16px] leading-[1.65] text-neutral-600 before:absolute before:left-0 before:font-semibold before:text-emerald-700 before:content-['✓']"
+          className="relative pl-7 text-[16px] leading-[1.65] text-neutral-600 before:absolute before:left-0 before:font-semibold before:text-black before:content-['✓']"
         >
           {item}
         </li>
