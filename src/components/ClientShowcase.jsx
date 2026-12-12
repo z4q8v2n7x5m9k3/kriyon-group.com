@@ -34,7 +34,7 @@ export default function ClientShowcase() {
                   src={client.src}
                   alt={client.name}
                   loading="lazy"
-                  className={`${client.fit} w-auto object-contain opacity-[0.55] brightness-0 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-90`}
+                  className={`${client.fit} ${client.darken ? "brightness-0 opacity-60" : "opacity-80"} w-auto object-contain grayscale transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0`}
                 />
               </div>
             ))}

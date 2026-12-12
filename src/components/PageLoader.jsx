@@ -7,7 +7,7 @@ const COLS = 110;
 
 const COUNT_MS = 2000; // hold time before the exit
 const POP_MS = 320; // each pixel's scale-in
-const EXIT_MS = 1100;
+const EXIT_MS = 900;
 const GREEN = '#8CCB3B';
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
@@ -103,15 +103,13 @@ export default function PageLoader({ onComplete }) {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const B = w < 640 ? 34 : 56;
+      const B = w < 640 ? 18 : 24;
       blocks = [];
-      const cx = w / 2;
-      const cy = h / 2;
-      const maxD = Math.hypot(cx, cy);
       for (let y = 0; y < h; y += B) {
         for (let x = 0; x < w; x += B) {
-          const d = Math.hypot(x + B / 2 - cx, y + B / 2 - cy) / maxD;
-          blocks.push({ x, y, s: B, at: d * EXIT_MS * 0.7 + Math.random() * EXIT_MS * 0.3 });
+          // Opens upward like a curtain with a soft pixel edge.
+          const d = 1 - (y + B) / h;
+          blocks.push({ x, y, s: B, at: d * EXIT_MS * 0.72 + Math.random() * EXIT_MS * 0.16 });
         }
       }
 
@@ -141,12 +139,12 @@ export default function PageLoader({ onComplete }) {
           if (exitT < b.at) {
             ctx.fillStyle = '#0A0A0A';
             ctx.fillRect(b.x, b.y, b.s + 0.5, b.s + 0.5);
-          } else if (exitT < b.at + 160) {
-            // Each block turns green and shrinks away.
-            const k = (exitT - b.at) / 160;
+          } else if (exitT < b.at + 110) {
+            // A brief green pixel edge as each block clears.
+            const k = (exitT - b.at) / 110;
             const inset = (b.s / 2) * k;
             ctx.fillStyle = GREEN;
-            ctx.globalAlpha = 1 - k * 0.4;
+            ctx.globalAlpha = 0.85 * (1 - k);
             ctx.fillRect(b.x + inset, b.y + inset, b.s - inset * 2, b.s - inset * 2);
             ctx.globalAlpha = 1;
           }
@@ -154,7 +152,7 @@ export default function PageLoader({ onComplete }) {
       }
 
       const size = cell * 0.8;
-      const fade = exitT < 0 ? 1 : Math.max(0, 1 - exitT / 300);
+      const fade = exitT < 0 ? 1 : Math.max(0, 1 - exitT / 220);
       ctx.fillStyle = '#FFFFFF';
       for (const p of particles) {
         const k = Math.max(0, Math.min(1, (t - p.delay) / POP_MS));

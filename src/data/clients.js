@@ -65,8 +65,8 @@ export const featuredClients = [
   { id: 'mera-halwai', service: 'Packaging', name: 'Mera Halwai', src: '/assets/client-showcase/mera-halwai.png', fit: 'h-[38px] sm:h-[44px] md:h-[49px] max-w-[180px]' },
   { id: 'al-novelle', service: 'Packaging', name: 'Al Novelle', src: '/assets/client-showcase/al-novelle-dark.png', fit: 'h-[34px] sm:h-[37px] md:h-[41px] max-w-[193px]' },
   { id: 'harvest-table-co', service: 'Brand', name: 'The Harvest Table Co.', src: '/assets/client-showcase/harvest-table-co.png', fit: 'h-[38px] sm:h-[44px] md:h-[48px] max-w-[200px]' },
-  { id: 'ara-beauty-club', service: 'Digital', name: 'ARA The Beauty Club', src: '/assets/client-logos/06-ara-the-beauty-club.png', fit: 'h-[41px] sm:h-[47px] md:h-[53px] max-w-[234px]' },
-  { id: 'nd-chair-parts', service: 'Digital', name: 'ND Chair Parts', src: '/assets/client-logos/05-nd-chair-parts.png', fit: 'h-[83px] sm:h-[91px] md:h-[100px] max-w-[248px]' },
+  { id: 'ara-beauty-club', darken: true, service: 'Digital', name: 'ARA The Beauty Club', src: '/assets/client-logos/06-ara-the-beauty-club.png', fit: 'h-[41px] sm:h-[47px] md:h-[53px] max-w-[234px]' },
+  { id: 'nd-chair-parts', darken: true, service: 'Digital', name: 'ND Chair Parts', src: '/assets/client-logos/05-nd-chair-parts.png', fit: 'h-[83px] sm:h-[91px] md:h-[100px] max-w-[248px]' },
   { id: 'burger-bazaar', service: 'Digital', name: 'Burger Bazaar', src: '/assets/client-showcase/burger-bazaar.png', fit: 'h-[38px] sm:h-[44px] md:h-[48px] max-w-[180px]' },
   { id: 'shaheen-express', service: 'Campaign', name: 'Shaheen Express', src: '/assets/client-showcase/shaheen-express.png', fit: 'h-[38px] sm:h-[44px] md:h-[48px] max-w-[186px]' },
 ];
