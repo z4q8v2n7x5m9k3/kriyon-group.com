@@ -27,17 +27,17 @@ export function LegalP({ children }) {
 }
 
 const hbStyles = {
-  neutral: "border-l-neutral-400 bg-neutral-50 text-neutral-800",
-  red: "border-l-red-600 bg-red-50/90 text-red-950",
-  blue: "border-l-blue-800 bg-blue-50/90 text-blue-950",
-  green: "border-l-emerald-600 bg-emerald-50/90 text-emerald-950",
-  dark: "border-l-neutral-600 bg-neutral-900 text-neutral-200",
+  neutral: "border-l-black/30 bg-[#F6F6F4] text-neutral-800",
+  red: "border-l-[#C2410C] bg-[#FBF4EF] text-neutral-900",
+  blue: "border-l-[#0A0A0A] bg-[#F6F6F4] text-neutral-900",
+  green: "border-l-[#8CCB3B] bg-[#F6F6F4] text-neutral-900",
+  dark: "border-l-white/30 bg-[#0B0B0C] text-white/80",
 };
 
 export function HighlightBox({ variant = "neutral", children }) {
   return (
     <div
-      className={`my-5 max-w-[72ch] rounded-md border border-neutral-200/90 py-3.5 pl-4 pr-4 text-[15px] leading-[1.6] border-l-[3px] ${hbStyles[variant] || hbStyles.neutral}`}
+      className={`my-6 max-w-[72ch] rounded-[12px] border border-black/[0.06] py-3.5 pl-4 pr-4 text-[15px] leading-[1.6] border-l-[3px] ${hbStyles[variant] || hbStyles.neutral}`}
     >
       {children}
     </div>
@@ -46,7 +46,7 @@ export function HighlightBox({ variant = "neutral", children }) {
 
 export function InfoTable({ children }) {
   return (
-    <div className="my-5 w-full max-w-full overflow-x-auto rounded-md border border-neutral-200">
+    <div className="my-6 w-full max-w-full overflow-x-auto rounded-[14px] border border-black/[0.08]">
       <table className="w-full min-w-[320px] border-collapse text-left text-[15px] text-neutral-600">
         {children}
       </table>
@@ -57,7 +57,7 @@ export function InfoTable({ children }) {
 export function InfoThead({ children }) {
   return (
     <thead>
-      <tr className="border-b border-neutral-200 bg-neutral-100 text-[12px] font-semibold uppercase tracking-wide text-neutral-700">
+      <tr className="border-b border-black/[0.08] bg-[#F6F6F4] font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-black/55">
         {children}
       </tr>
     </thead>
@@ -98,8 +98,8 @@ export function InfoTd({ children, bold, className = "" }) {
 
 export function CorpCard({ title, children }) {
   return (
-    <div className="my-6 w-full rounded-lg border border-neutral-200 bg-white px-5 py-6 sm:px-7 sm:py-7">
-      <div className="mb-5 border-b border-neutral-100 pb-3 text-[16px] font-semibold tracking-tight text-neutral-900">
+    <div className="my-6 w-full rounded-[14px] bg-[#F6F6F4] px-5 py-6 sm:px-7 sm:py-7">
+      <div className="mb-5 border-b border-black/[0.08] pb-3 font-display text-[17px] font-medium tracking-[-0.02em] text-[#0A0A0A]">
         {title}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5">{children}</div>
@@ -110,7 +110,7 @@ export function CorpCard({ title, children }) {
 export function CorpRow({ label, value }) {
   return (
     <div className="flex flex-col gap-1.5 text-[15px]">
-      <span className="text-[12px] font-semibold uppercase tracking-wide text-neutral-500">
+      <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-black/45">
         {label}
       </span>
       <span className="font-medium leading-snug text-neutral-800">{value}</span>
@@ -164,10 +164,10 @@ export function SubNav({ links }) {
 
   return (
     <nav
-      className="mb-8 max-w-[72ch] rounded-lg border border-neutral-200 bg-neutral-50/80 px-4 py-4 sm:px-5 sm:py-5"
+      className="mb-10 max-w-[72ch] rounded-[14px] bg-[#F6F6F4] px-4 py-4 sm:px-5 sm:py-5"
       aria-label="Table of contents"
     >
-      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-400">
+      <p className="mb-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-black/45">
         Sections
       </p>
       <div className="flex flex-wrap gap-2">
@@ -176,7 +176,7 @@ export function SubNav({ links }) {
             key={l.href}
             href={l.href}
             onClick={(e) => handleClick(e, l.href)}
-            className="inline-flex min-h-9 items-center rounded-md border border-neutral-200 bg-white px-3.5 py-2 text-[13px] font-medium leading-none text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-white hover:text-neutral-900"
+            className="inline-flex min-h-9 items-center rounded-[10px] bg-white px-3.5 py-2 text-[13px] font-medium leading-none text-black/70 transition-colors hover:bg-[#0A0A0A] hover:text-white"
           >
             {l.label}
           </a>

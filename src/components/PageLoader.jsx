@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EASE } from './ui/primitives';
-import PixelDigits from './ui/PixelDigits';
 
 const SRC = '/assets/kriyon-wordmark-cropped.png';
 const COLS = 110;
-const SYSTEMS = ['Brand', 'Technology', 'Production', 'Experience'];
 
-const COUNT_MS = 2700; // counter 000 -> 100
-const ASSEMBLE_MS = 950; // per-pixel flight time
-const SWEEP_AT = 1850;
-const SWEEP_MS = 650;
-const EXIT_MS = 1000;
+const COUNT_MS = 2000; // hold time before the exit
+const POP_MS = 320; // each pixel's scale-in
+const EXIT_MS = 1100;
+const GREEN = '#8CCB3B';
 
-const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
 function sampleWordmark(img) {
   const rows = Math.round((img.height / img.width) * COLS);
@@ -78,7 +75,7 @@ export default function PageLoader({ onComplete }) {
     return () => cancelAnimationFrame(frame);
   }, [isMounted, reduceMotion]);
 
-  // Canvas: pixels fly in from noise, a green scan passes, then the screen dissolves.
+  // Canvas: the wordmark builds pixel by pixel, then the screen opens in green blocks.
   useEffect(() => {
     if (!isMounted) return undefined;
     const canvas = canvasRef.current;
@@ -126,9 +123,7 @@ export default function PageLoader({ onComplete }) {
       particles = grid.on.map(([gx, gy]) => ({
         tx: left + gx * cell,
         ty: top + gy * cell,
-        sx: Math.random() * w,
-        sy: Math.random() * h,
-        delay: 150 + (gx / COLS) * 700 + Math.random() * 450,
+        delay: 200 + (gx / COLS) * 800 + Math.random() * 220,
       }));
     };
 
@@ -143,35 +138,30 @@ export default function PageLoader({ onComplete }) {
         ctx.fillRect(0, 0, w, h);
       } else {
         for (const b of blocks) {
-          if (exitT < b.at) ctx.fillRect(b.x, b.y, b.s + 0.5, b.s + 0.5);
-          else if (exitT < b.at + 120) {
-            ctx.fillStyle = 'rgba(255,255,255,0.08)';
-            ctx.fillRect(b.x + 2, b.y + 2, b.s - 4, b.s - 4);
+          if (exitT < b.at) {
             ctx.fillStyle = '#0A0A0A';
+            ctx.fillRect(b.x, b.y, b.s + 0.5, b.s + 0.5);
+          } else if (exitT < b.at + 160) {
+            // Each block turns green and shrinks away.
+            const k = (exitT - b.at) / 160;
+            const inset = (b.s / 2) * k;
+            ctx.fillStyle = GREEN;
+            ctx.globalAlpha = 1 - k * 0.4;
+            ctx.fillRect(b.x + inset, b.y + inset, b.s - inset * 2, b.s - inset * 2);
+            ctx.globalAlpha = 1;
           }
         }
       }
 
       const size = cell * 0.8;
-      const fade = exitT < 0 ? 1 : Math.max(0, 1 - exitT / 380);
-      const sweepX = left - 120 + ((t - SWEEP_AT) / SWEEP_MS) * (span + 240);
-      const sweeping = t > SWEEP_AT && t < SWEEP_AT + SWEEP_MS;
+      const fade = exitT < 0 ? 1 : Math.max(0, 1 - exitT / 300);
+      ctx.fillStyle = '#FFFFFF';
       for (const p of particles) {
-        const k = Math.max(0, Math.min(1, (t - p.delay) / ASSEMBLE_MS));
-        const e = easeOutExpo(k);
-        if (k === 0) {
-          ctx.globalAlpha = 0.18 * fade;
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(p.sx, p.sy, 1.5, 1.5);
-          continue;
-        }
-        const x = p.sx + (p.tx - p.sx) * e;
-        const y = p.sy + (p.ty - p.sy) * e;
-        const s = size * (0.35 + 0.65 * e);
-        const hot = sweeping && Math.abs(p.tx - sweepX) < 46;
-        ctx.globalAlpha = (0.3 + 0.7 * e) * fade;
-        ctx.fillStyle = hot ? '#8CCB3B' : '#FFFFFF';
-        ctx.fillRect(x, y, s, s);
+        const k = Math.max(0, Math.min(1, (t - p.delay) / POP_MS));
+        if (k === 0) continue;
+        const sz = size * easeOutCubic(k);
+        ctx.globalAlpha = fade;
+        ctx.fillRect(p.tx + (size - sz) / 2, p.ty + (size - sz) / 2, sz, sz);
       }
       ctx.globalAlpha = 1;
 
@@ -195,52 +185,17 @@ export default function PageLoader({ onComplete }) {
 
   if (!isMounted) return null;
 
-  const passed = Math.floor(progress / (100 / SYSTEMS.length));
-
   return (
     <div className="fixed inset-0 z-[99999] select-none" aria-hidden="true">
       <canvas ref={canvasRef} className="absolute inset-0" />
-
       <motion.div
-        className="absolute inset-0 flex flex-col justify-between px-5 pb-6 pt-6 text-white sm:px-10 sm:pb-10 sm:pt-9"
+        className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-6 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/45 sm:px-10 sm:pb-9"
         initial={{ opacity: 0 }}
         animate={{ opacity: exiting ? 0 : 1 }}
-        transition={{ duration: exiting ? 0.25 : 0.6, ease: EASE }}
+        transition={{ duration: exiting ? 0.2 : 0.6, ease: EASE }}
       >
-        <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/55">
-          <span className="flex items-center gap-2.5">
-            <span className="h-[6px] w-[6px] animate-pulse bg-white" />
-            Kriyon Group Pvt. Ltd.
-          </span>
-          <span className="hidden sm:block">Jammu, India — Est. 2026</span>
-          <span>Brand · Technology · Production</span>
-        </div>
-
-        <div>
-          <div className="flex items-end justify-between gap-6">
-            <div aria-label={`${progress}%`}>
-              <PixelDigits value={String(progress).padStart(3, '0')} ink="#FFFFFF" animate={false} cell={9} className="sm:hidden" />
-              <PixelDigits value={String(progress).padStart(3, '0')} ink="#FFFFFF" animate={false} cell={14} className="hidden sm:block" />
-            </div>
-            <ul className="mb-1 hidden w-[260px] font-mono text-[10.5px] uppercase tracking-[0.12em] sm:block">
-              {SYSTEMS.map((s, i) => {
-                const done = i < passed || progress === 100;
-                const active = i === passed && progress < 100;
-                return (
-                  <li key={s} className="flex items-center justify-between border-t border-white/10 py-1.5">
-                    <span className={done || active ? 'text-white/85' : 'text-white/30'}>{s}</span>
-                    <span className={done ? 'text-white' : active ? 'text-white/60' : 'text-white/25'}>
-                      {done ? 'Ready' : active ? 'Loading' : '—'}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className="mt-5 h-px w-full bg-white/15 sm:mt-7">
-            <div className="h-px bg-white" style={{ width: `${progress}%` }} />
-          </div>
-        </div>
+        <span>Kriyon Group</span>
+        <span className="tabular-nums text-white/70">{String(progress).padStart(3, '0')}</span>
       </motion.div>
     </div>
   );

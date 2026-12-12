@@ -31,11 +31,8 @@ const ventures = [
     tags: ['Campaigns', 'Photography', 'Reels & Films', 'CGI & 3D', 'Product Visuals', 'AI Production'],
     image: '/assets/venture-repixelx-labs-blue.webp',
     bg: 'bg-black',
-    cta: 'Visit Kriyon Media',
-    links: [
-      { label: 'kriyonmedia.com', href: 'https://kriyonmedia.com' },
-      { label: 'repixelx.com', href: 'https://repixelx.com' },
-    ],
+    cta: 'Visit RepixelX Labs',
+    links: [{ label: 'kriyonmedia.com', href: 'https://kriyonmedia.com' }],
   },
   {
     id: 'onelink',
@@ -118,6 +115,9 @@ export default function ExpertiseVentures() {
             <PixelDissolve as="h2" className="mt-6 font-display text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[38px]">
               Three specialists. <span className="text-black/35">One group.</span>
             </PixelDissolve>
+            <p className="mt-4 max-w-[560px] text-[16px] leading-[1.6] text-black/55">
+              Each venture runs as its own specialist company with its own team and standards. Kriyon keeps strategy, quality and accountability in one place.
+            </p>
           </div>
           <p className="font-mono text-[10.5px] uppercase leading-[1.6] tracking-[0.12em] text-black/55 sm:text-right">
             Specialist companies

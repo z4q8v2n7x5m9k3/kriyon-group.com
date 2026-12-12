@@ -29,12 +29,12 @@ export default function ClientShowcase() {
         <motion.div {...reveal(0.1)} className="mt-10 overflow-hidden rounded-[18px] border border-black/[0.07] bg-white sm:mt-14">
           <div className="grid grid-cols-2 gap-px bg-black/[0.06] sm:grid-cols-3 lg:grid-cols-5">
             {featuredClients.map((client) => (
-              <div key={client.id} title={client.name} className="group flex aspect-[1.5] items-center justify-center bg-white px-5 transition-colors duration-500 hover:bg-[#FAFAF8]">
+              <div key={client.id} title={client.name} className="group flex aspect-[1.5] items-center justify-center bg-white px-4 transition-colors duration-500 hover:bg-[#FAFAF8]">
                 <img
                   src={client.src}
                   alt={client.name}
                   loading="lazy"
-                  className={`${client.fit} w-auto object-contain opacity-[0.5] brightness-0 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-90`}
+                  className={`${client.fit} w-auto object-contain opacity-[0.55] brightness-0 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-90`}
                 />
               </div>
             ))}
