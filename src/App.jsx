@@ -202,7 +202,7 @@ export default function App() {
 
   return (
     <SmoothScroll isLocked={isProjectModalOpen || legalModalState.isOpen}>
-      <div className="relative min-h-screen bg-[#EBEBED] text-[#0A0A0A] font-sans antialiased overflow-x-hidden selection:bg-[#0A0A0A] selection:text-white">
+      <div className="relative min-h-screen bg-[#EDEDEB] text-[#0A0A0A] font-sans antialiased overflow-x-hidden selection:bg-[#0A0A0A] selection:text-white">
         {/* Fast Minimal Monogram Page Loader */}
         <PageLoader onComplete={() => setIsPageLoaded(true)} />
 
@@ -226,7 +226,7 @@ export default function App() {
 
         {/* Route switcher */}
         {currentRoute === '/contact' ? (
-          <main>
+          <main className="relative z-[1]">
             <ContactPage
               onBackHome={() => navigateTo('/')}
               onOpenLegal={handleOpenLegal}
@@ -236,20 +236,20 @@ export default function App() {
           <ClientsPage />
         ) : (
           /* Homepage: Hero, Section 02 (Ventures), Section 03 (Why Kriyon) & Section 04 (Contact) */
-          <main>
+          <main className="relative z-[1]">
             {isExpertiseOnly ? (
               <>
-                <ExpertiseVentures onContact={handleScrollToContact} />
-                <WhatWeDo onContact={handleScrollToContact} />
+                <ExpertiseVentures />
                 <WhyKriyon />
+                <WhatWeDo />
               </>
             ) : (
               <>
-                <Hero onContact={handleScrollToContact} isLoaded={isPageLoaded} />
+                <Hero onContact={() => navigateTo('/contact')} isLoaded={isPageLoaded} />
                 <ClientShowcase />
-                <ExpertiseVentures onContact={handleScrollToContact} />
-                <WhatWeDo onContact={handleScrollToContact} />
+                <ExpertiseVentures />
                 <WhyKriyon />
+                <WhatWeDo />
                 <FounderVision />
                 <ContactSection onNavigateToFullContact={() => navigateTo('/contact')} />
               </>
@@ -259,7 +259,7 @@ export default function App() {
 
         {/* Animated Editorial Footer */}
         <Footer
-          onStartConversation={handleScrollToContact}
+          onStartConversation={() => navigateTo('/contact')}
           onOpenLegal={handleOpenLegal}
         />
 

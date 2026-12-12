@@ -1,7 +1,7 @@
 /* Premium Footer for Kriyon Group */
 .kriyon-footer-section {
-  padding: 60px 16px 20px;
-  background-color: #050608;
+  padding: 24px 16px 16px;
+  background-color: #EDEDEB;
   color: #FFFFFF;
   position: relative;
   overflow: hidden;
@@ -12,15 +12,13 @@
   max-width: 1600px;
   margin: 0 auto;
   background: radial-gradient(120% 120% at 50% 0%, #111318 0%, #08090C 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 32px;
-  padding: 68px 56px 48px;
+  border: 0;
+  border-radius: 18px;
+  padding: 64px 48px 40px;
   display: flex;
   flex-direction: column;
   gap: 56px;
-  box-shadow:
-    0 -12px 40px rgba(0, 0, 0, 0.4),
-    0 30px 80px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
 }
@@ -32,7 +30,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 32px;
+  border-radius: 18px;
   pointer-events: none;
   z-index: 0;
 }
@@ -53,9 +51,9 @@
   /* Cinematic obsidian gradient: lets the 3D hill, neon arrow, and wildflowers show richly while keeping text 100% crisp and readable */
   background: linear-gradient(
     180deg,
-    rgba(8, 9, 12, 0.88) 0%,
-    rgba(8, 9, 12, 0.66) 38%,
-    rgba(6, 7, 10, 0.78) 100%
+    rgba(10, 10, 11, 0.96) 0%,
+    rgba(10, 10, 11, 0.86) 45%,
+    rgba(10, 10, 11, 0.7) 100%
   );
 }
 
@@ -102,21 +100,21 @@
 }
 
 .kriyon-ticker-item {
-  font-family: 'PP Neue Montreal', 'Inter', sans-serif;
-  font-size: clamp(2rem, 3.6vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  padding: 0 16px;
-  text-transform: uppercase;
+  font-family: 'Inter Display', 'PP Neue Montreal', sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  padding: 0 14px;
 }
 
 .kriyon-ticker-item.solid {
-  color: #FFFFFF;
+  color: #0A0A0A;
 }
 
 .kriyon-ticker-item.outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  -webkit-text-stroke: 0;
+  color: rgba(10, 10, 10, 0.3);
 }
 
 /* TOP GRID */
@@ -136,9 +134,10 @@
 
 .kriyon-footer-text {
   margin: 0;
-  font-family: 'PP Neue Montreal', 'Inter', sans-serif;
-  font-size: 1rem;
+  font-family: 'Inter Display', 'PP Neue Montreal', sans-serif;
+  font-size: 16px;
   font-weight: 500;
+  letter-spacing: -0.015em;
   line-height: 1.5;
   color: #FFFFFF;
 }
@@ -147,10 +146,10 @@
   max-width: 280px;
   margin: 0;
   color: rgba(255, 255, 255, 0.65);
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  line-height: 1.5;
-  font-family: monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .kriyon-footer-address {
@@ -161,7 +160,7 @@
 }
 
 .kriyon-footer-cin {
-  font-family: monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.5);
   letter-spacing: 0.04em;
@@ -202,21 +201,25 @@
 
 .kriyon-footer-nav-title {
   margin-bottom: 4px;
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 10.5px;
   letter-spacing: 0.12em;
+  padding-bottom: 12px;
+  margin-bottom: 6px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   text-transform: uppercase;
-  font-family: monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-weight: 600;
 }
 
 .kriyon-footer-nav a,
 .kriyon-footer-nav button {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
-  font-family: 'PP Neue Montreal', 'Inter', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-family: 'Inter Display', 'PP Neue Montreal', sans-serif;
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
   background: none;
   border: none;
   padding: 0;
@@ -227,8 +230,8 @@
 
 .kriyon-footer-nav a:hover,
 .kriyon-footer-nav button:hover {
-  color: #88EA15;
-  transform: translateX(2px);
+  color: rgba(255, 255, 255, 0.6);
+  transform: none;
 }
 
 /* DIVIDER */
@@ -306,7 +309,7 @@
 
 .kriyon-footer-powered-arrow {
   display: inline-block;
-  color: #88EA15;
+  color: #FFFFFF;
   transition: transform 0.2s ease;
 }
 
@@ -332,7 +335,7 @@
   font-size: 0.88rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.6);
-  font-family: monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .kriyon-hours-time {
@@ -363,9 +366,9 @@
 }
 
 .kriyon-social-icon:hover {
-  background-color: #88EA15;
+  background-color: #FFFFFF;
   color: #000000;
-  border-color: #88EA15;
+  border-color: #FFFFFF;
   transform: translateY(-2px);
 }
 
@@ -492,3 +495,75 @@
     gap: 18px;
   }
 }
+
+@media (min-width: 640px) {
+  .kriyon-footer-section { padding: 24px 32px 24px; }
+}
+@media (min-width: 1024px) {
+  .kriyon-footer-section { padding: 24px 40px 40px; }
+}
+.kriyon-footer-pixel-logo { width: min(100%, 760px); }
+
+/* Stone grain */
+.kriyon-footer-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Capability ticker inside the footer */
+.kriyon-footer-ticker {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 18px 0;
+  margin: -24px 0 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.kriyon-footer-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: kriyon-scroll-left 60s linear infinite;
+}
+.kriyon-footer-ticker-set { display: flex; }
+.kriyon-footer-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: 'Inter Display', 'PP Neue Montreal', sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+}
+.kriyon-footer-ticker-item:nth-child(even) { color: rgba(255, 255, 255, 0.38); }
+.kriyon-footer-ticker-item i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #8CCB3B;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kriyon-footer-ticker-track { animation: none; }
+}
+
+.kriyon-footer-nav-ventures { margin-top: 28px; }
+.kriyon-footer-nav .kriyon-footer-legal-cta {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #0A0A0A;
+  font-size: 13.5px;
+}
+.kriyon-footer-nav .kriyon-footer-legal-cta:hover { background: rgba(255,255,255,0.85); color: #0A0A0A; }

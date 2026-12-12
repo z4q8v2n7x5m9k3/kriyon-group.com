@@ -226,3 +226,8 @@ p, h1, h2, h3, h4, h5, h6, span, label, address, dt, dd {
   user-select: text;
   -webkit-user-select: text;
 }
+
+
+/* Crisp, product-grade type rendering */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+.font-display { font-feature-settings: "ss01", "cv11"; }

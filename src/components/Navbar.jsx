@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Menu, Phone, X } from 'lucide-react';
-import PixelatedIcon from './PixelatedIcon';
 
 const navItems = [
-  { label: 'Ventures', href: '#ventures', number: '01' },
-  { label: 'What We Do', href: '#what-we-do', number: '02' },
+  { label: 'Clients', href: '#clients', number: '01' },
+  { label: 'Ventures', href: '#ventures', number: '02' },
   { label: 'Why Kriyon', href: '#why-kriyon', number: '03' },
-  { label: 'Vision', href: '#vision', number: '04' },
-  { label: 'Contact', href: '/contact', number: '05' },
+  { label: 'Services', href: '#what-we-do', number: '04' },
+  { label: 'Vision', href: '#vision', number: '05' },
+  { label: 'Contact', href: '/contact', number: '06' },
+  { label: 'Legal', href: 'legal', number: '07' },
 ];
 
-export default function Navbar({ onContact, onNavigateContact, onNavigateHome }) {
-  const [isHovered, setIsHovered] = useState(false);
+export default function Navbar({ onContact, onNavigateContact, onNavigateHome, onOpenLegal }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -24,11 +24,17 @@ export default function Navbar({ onContact, onNavigateContact, onNavigateHome })
 
   useEffect(() => {
     const closeOnDesktop = () => {
-      if (window.innerWidth >= 768) setMenuOpen(false);
+      if (window.innerWidth >= 1024) setMenuOpen(false);
     };
     window.addEventListener('resize', closeOnDesktop);
     return () => window.removeEventListener('resize', closeOnDesktop);
   }, []);
+
+  const startProject = () => {
+    setMenuOpen(false);
+    if (onNavigateContact) onNavigateContact();
+    else window.location.href = '/contact';
+  };
 
   const goHome = () => {
     setMenuOpen(false);
@@ -38,6 +44,10 @@ export default function Navbar({ onContact, onNavigateContact, onNavigateHome })
 
   const handleNavClick = (href) => {
     setMenuOpen(false);
+    if (href === 'legal') {
+      onOpenLegal?.();
+      return;
+    }
     if (href === '/contact') {
       if (onNavigateContact) onNavigateContact();
       else window.location.href = '/contact';
@@ -62,61 +72,61 @@ export default function Navbar({ onContact, onNavigateContact, onNavigateHome })
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-[14px] z-40 px-3.5 sm:top-[24px] md:top-[28px] sm:px-[28px] md:px-[36px] xl:px-[48px] pointer-events-none"
+      className="fixed inset-x-0 top-[12px] z-40 px-3 sm:top-[20px] sm:px-8 lg:top-[24px] lg:px-10 pointer-events-none"
     >
       <div className="mx-auto w-full max-w-[1600px]">
         
-        {/* MOBILE HEADER (Clean, refined, compact height) */}
-        <div className="relative md:hidden">
-          <div className={`pointer-events-auto flex h-[50px] w-full items-center gap-1.5 rounded-[18px] border px-2 transition-all duration-300 ${glassClass}`}>
-            <button onClick={goHome} className="mr-auto flex h-[36px] w-[36px] items-center justify-center rounded-[12px] bg-white/90 shadow-sm active:scale-95 transition-transform" aria-label="Go to Kriyon homepage">
-              <img src="/assets/kriyon-icon-logo.png" alt="Kriyon Group" className="h-[25px] w-[25px] object-contain" />
+        {/* MOBILE HEADER */}
+        <div className="relative lg:hidden">
+          <div className={`pointer-events-auto flex h-[54px] w-full items-center gap-1.5 rounded-[16px] border pl-4 pr-1.5 transition-all duration-300 ${glassClass}`}>
+            <button onClick={goHome} className="mr-auto flex items-center active:opacity-70" aria-label="Go to Kriyon homepage">
+              <img src="/assets/kriyon-logo-official-black.png" alt="Kriyon Group" className="h-[19px] w-auto" />
             </button>
-
-            <a href="tel:+919622121100" aria-label="Call Kriyon" className="flex h-[36px] w-[36px] items-center justify-center rounded-[12px] border border-black/[0.055] bg-white/80 text-black/80 active:scale-95 transition-transform">
-              <Phone className="h-3.5 w-3.5 stroke-[2]" />
-            </a>
-            <a href="https://wa.me/919622121100" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kriyon" className="flex h-[36px] w-[36px] items-center justify-center rounded-[12px] border border-black/[0.055] bg-white/85 text-black/80 active:scale-95 transition-transform">
-              <img src="/assets/whatsapp-icon.svg" alt="" className="h-[18px] w-[18px] object-contain" />
-            </a>
-            <button onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'} className="flex h-[36px] w-[36px] items-center justify-center rounded-[12px] border border-black/[0.07] bg-white text-black active:scale-95 transition-all shadow-sm">
-              {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+            <button onClick={startProject} className="flex h-[40px] items-center rounded-[12px] bg-[#8CCB3B] px-3.5 text-[13px] font-medium text-[#0A0A0A] active:scale-95 transition-transform">
+              Start a project
+            </button>
+            <button onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'} className="flex h-[40px] w-[40px] items-center justify-center rounded-[12px] bg-[#0A0A0A] text-white active:scale-95 transition-transform">
+              {menuOpen ? <X className="h-[17px] w-[17px]" /> : <Menu className="h-[17px] w-[17px]" />}
             </button>
           </div>
 
           <AnimatePresence>
             {menuOpen && (
-              <motion.div initial={{ opacity: 0, y: -10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10, scale: 0.98 }} transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }} className="pointer-events-auto absolute inset-x-0 top-[58px] overflow-hidden rounded-[20px] border border-white/90 bg-white/[0.96] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.15)] backdrop-blur-2xl">
-                <nav className="space-y-1">
+              <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }} className="pointer-events-auto absolute inset-x-0 top-[62px] overflow-hidden rounded-[18px] border border-black/[0.06] bg-white p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]">
+                <nav>
                   {navItems.map((item) => (
-                    <button key={item.href} onClick={() => handleNavClick(item.href)} className="group flex w-full items-center justify-between rounded-[14px] px-3.5 py-3 text-left transition-colors hover:bg-black/[0.045] active:bg-black/[0.07]">
-                      <span className="flex items-center gap-2.5">
-                        <span className="text-[10px] font-mono font-medium tracking-[0.16em] text-black/35">{item.number}</span>
-                        <span className="text-[15px] font-medium tracking-[-0.02em] text-[#111111]">{item.label}</span>
+                    <button key={item.href} onClick={() => handleNavClick(item.href)} className="flex w-full items-center justify-between border-b border-black/[0.06] px-3 py-3.5 text-left last:border-b-0 active:bg-black/[0.04]">
+                      <span className="flex items-baseline gap-3">
+                        <span className="font-mono text-[10px] tracking-[0.12em] text-black/35">{item.number}</span>
+                        <span className="font-display text-[18px] font-medium tracking-[-0.02em] text-[#0A0A0A]">{item.label}</span>
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-black/30 transition-transform group-hover:translate-x-1 group-hover:text-black" />
+                      <ArrowRight className="h-3.5 w-3.5 text-black/30" />
                     </button>
                   ))}
                 </nav>
-                <button onClick={() => { setMenuOpen(false); onContact?.(); }} className="group mt-2 flex h-[48px] w-full items-center justify-between rounded-[14px] bg-[#111111] p-1 text-white shadow-md active:scale-[0.99]">
-                  <span className="flex h-[38px] w-[42px] items-center justify-center overflow-hidden rounded-[11px] bg-white"><PixelatedIcon className="h-[10px] w-[20px]" color="#111111" /></span>
-                  <span className="text-[13.5px] font-medium">Start a Project</span>
-                  <span className="w-6" />
-                </button>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <a href="tel:+919622121100" className="flex h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[#F3F3F1] text-[14px] font-medium text-[#0A0A0A]">
+                    <Phone className="h-3.5 w-3.5" /> Call
+                  </a>
+                  <a href="https://wa.me/919622121100" target="_blank" rel="noopener noreferrer" className="flex h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[#8CCB3B] text-[14px] font-medium text-[#0A0A0A]">
+                    <img src="/assets/whatsapp-icon.svg" alt="" className="h-[17px] w-[17px] brightness-0" /> WhatsApp
+                  </a>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
-        {/* TABLET & DESKTOP HEADER (Refined, perfectly balanced proportions) */}
-        <div className="hidden items-center justify-between md:flex">
-          <div className={`pointer-events-auto flex h-[48px] items-center gap-[28px] rounded-full border pl-3.5 pr-7 transition-all duration-300 ${glassClass}`}>
-            <button onClick={goHome} className="group flex items-center pr-1 cursor-pointer" aria-label="Go to Kriyon homepage">
-              <img src="/assets/kriyon-icon-logo.png" alt="Kriyon Group Logo" className="h-[27px] w-[27px] object-contain transition-transform group-hover:scale-105" />
+        {/* TABLET & DESKTOP HEADER */}
+        <div className="hidden items-center justify-between lg:flex">
+          <div className={`pointer-events-auto flex h-[48px] items-center gap-[28px] rounded-full border pl-5 pr-7 transition-all duration-300 ${glassClass}`}>
+            <button onClick={goHome} className="group flex items-center cursor-pointer" aria-label="Go to Kriyon homepage">
+              <img src="/assets/kriyon-logo-official-black.png" alt="Kriyon Group" className="h-[15px] w-auto transition-opacity group-hover:opacity-70" />
             </button>
-            <nav className="flex items-center gap-[24px]">
+            <span className="h-4 w-px bg-black/10" />
+            <nav className="flex items-center gap-[22px]">
               {navItems.map((item) => (
-                <button key={item.label} onClick={() => handleNavClick(item.href)} className="text-[13.5px] font-medium tracking-tight text-[#1A1A1A]/80 transition-colors hover:text-[#000000] cursor-pointer">
+                <button key={item.label} onClick={() => handleNavClick(item.href)} className="text-[13.5px] font-medium tracking-tight text-[#1A1A1A]/75 transition-colors hover:text-[#000000] cursor-pointer">
                   {item.label}
                 </button>
               ))}
@@ -130,11 +140,9 @@ export default function Navbar({ onContact, onNavigateContact, onNavigateHome })
             <a href="https://wa.me/919622121100" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className={`inline-flex h-[46px] w-[46px] items-center justify-center rounded-[14px] border transition-all hover:bg-white active:scale-95 ${glassClass}`}>
               <img src="/assets/whatsapp-icon.svg" alt="WhatsApp" className="h-[21px] w-[21px] object-contain" />
             </a>
-            <button onClick={onContact} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className={`group flex h-[46px] items-center gap-2.5 rounded-[16px] border py-1 pl-1 pr-5 transition-all hover:bg-white active:scale-95 cursor-pointer ${glassClass}`}>
-              <span className="flex h-[34px] w-[38px] items-center justify-center overflow-hidden rounded-[11px] bg-[#141414] shadow-sm">
-                <PixelatedIcon className="h-[10px] w-[20px]" color="#FFFFFF" isHovered={isHovered} />
-              </span>
-              <span className="text-[13.5px] font-medium tracking-tight text-[#111111]">Start a Project</span>
+            <button onClick={startProject} className="group flex h-[46px] items-center gap-2 rounded-[14px] bg-[#8CCB3B] pl-5 pr-4 text-[14px] font-medium tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#97D646] active:scale-95 cursor-pointer">
+              Start a project
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
           </div>
         </div>

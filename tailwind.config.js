@@ -22,7 +22,8 @@ export default {
         neue: ['"PP Neue Montreal"', '"Inter Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         display: ['"Inter Display"', '"PP Neue Montreal"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         'inter-display': ['"Inter Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'monospace'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       letterSpacing: {
         tighter: '-0.045em',
